@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة متابعة تصاريح العمل الموحدة | PTW</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    .dropzone-active {
+      border-color: #0284c7 !important;
+      background-color: #f0f9ff !important;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-modal-content, #print-modal-content * {
+        visibility: visible;
+      }
+      #print-modal-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 16px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <!-- الشريط العلوي -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 no-print border-b-4 border-sky-500">
+    <!-- شريط الاعتماد الرسمي العلوي -->
+    <div class="bg-slate-950/90 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-300">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span data-i18n="officialBadge">نظام رسمي معتمد</span>
+          </span>
+          <span data-i18n="officialOrg">الشركة الوطنية لنقل الكهرباء - قطاع الاتصالات / إدارة الصيانة الميدانية / مجموعة السلامة</span>
+        </div>
+        <div class="font-mono text-slate-400">DOC-CTRL: PTW-STD-2026 | Rev02</div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="appTitle" class="text-lg sm:text-xl font-extrabold tracking-tight">منصة تصاريح العمل الموحدة (PTW)</h1>
+          <p data-i18n="appSubtitle" class="text-xs text-slate-300">التحقق الآلي من المطابقة وفق النماذج المعتمدة: STW • LOA • SFT • WAH</p>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم وتبديل اللغة -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- محاكاة المستخدم الحالي (Active User Switcher) -->
+        <div class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1">
+          <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <select id="active-user-switcher" class="bg-slate-800 text-white text-xs font-bold focus:outline-none max-w-[170px] cursor-pointer"></select>
+        </div>
+
+        <button id="btn-lang-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition shadow flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="lang-toggle-label">English</span>
+        </button>
+        <button id="btn-load-valid" data-i18n="btnLoadValid" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow">
+          تعبئة مثال صحيح
+        </button>
+        <button id="btn-load-invalid" data-i18n="btnLoadInvalid" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow">
+          تعبئة مثال خاطئ
+        </button>
+        <button id="btn-reset-form" data-i18n="btnReset" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold transition">
+          إعادة تعيين
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 no-print">
+
+    <!-- رسالة التنبيه المخصصة -->
+    <div id="toast" class="hidden fixed bottom-5 left-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white text-sm font-bold flex items-center gap-2 transition-all"></div>
+
+    <!-- 1. لوحة التحكم العلوية (KPIs) -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <span data-i18n="kpiTotal" class="text-xs font-semibold text-slate-500">إجمالي التصاريح</span>
+        <div class="flex items-end justify-between mt-2">
+          <span id="stat-total" class="text-3xl font-extrabold text-slate-900">0</span>
+          <span data-i18n="kpiAll" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">الكل</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200 flex flex-col justify-between">
+        <span data-i18n="kpiApproved" class="text-xs font-semibold text-emerald-700">المطابقة / المعتمدة</span>
+        <div class="flex items-end justify-between mt-2">
+          <span id="stat-approved" class="text-3xl font-extrabold text-emerald-600">0</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">Valid</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-200 flex flex-col justify-between">
+        <span data-i18n="kpiRejected" class="text-xs font-semibold text-rose-700">بها أخطاء مطابقة</span>
+        <div class="flex items-end justify-between mt-2">
+          <span id="stat-rejected" class="text-3xl font-extrabold text-rose-600">0</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold">Invalid</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 flex flex-col justify-between">
+        <span data-i18n="kpiHold" class="text-xs font-semibold text-amber-700">المعلقة (Hold)</span>
+        <div class="flex items-end justify-between mt-2">
+          <span id="stat-hold" class="text-3xl font-extrabold text-amber-600">0</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold">Hold</span>
+        </div>
+      </div>
+
+      <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <span data-i18n="kpiDistribution" class="text-xs font-semibold text-slate-500">التوزيع حسب النوع</span>
+        <div class="grid grid-cols-2 gap-1.5 mt-2 text-xs font-bold">
+          <div class="bg-sky-50 text-sky-800 px-2 py-1 rounded-lg flex justify-between"><span>STW</span><span id="stat-stw">0</span></div>
+          <div class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded-lg flex justify-between"><span>LOA</span><span id="stat-loa">0</span></div>
+          <div class="bg-amber-50 text-amber-800 px-2 py-1 rounded-lg flex justify-between"><span>SFT</span><span id="stat-sft">0</span></div>
+          <div class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded-lg flex justify-between"><span>WAH</span><span id="stat-wah">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. شريط التبويبات -->
+    <nav class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200 flex flex-wrap gap-1">
+      <button data-tab="create" data-i18n="tabCreate" class="tab-btn flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-sm font-bold transition bg-slate-900 text-white">
+        إنشاء تصريح جديد
+      </button>
+      <button data-tab="upload" data-i18n="tabUpload" class="tab-btn flex-1 min-w-[150px] py-2.5 px-3 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        رفع وتدقيق وثيقة آلياً
+      </button>
+      <button data-tab="records" data-i18n="tabRecords" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        سجل التصاريح
+      </button>
+      <button data-tab="rules" data-i18n="tabRules" class="tab-btn flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        قواعد التحقق المعتمدة
+      </button>
+      <button data-tab="admin" id="nav-tab-admin" data-i18n="tabAdmin" class="tab-btn flex-1 min-w-[150px] py-2.5 px-3 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-1.5">
+        المسؤول والصلاحيات
+      </button>
+    </nav>
+
+    <!-- التبويب 1: إنشاء تصريح جديد -->
+    <section id="tab-create" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- النموذج الموحد (8 أعمدة) -->
+      <form id="ptw-form" class="xl:col-span-8 space-y-5" novalidate>
+
+        <!-- القسم 1: الترويسة والنطاق الفني -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+            <h2 data-i18n="sec1Title" class="font-extrabold text-slate-800 text-sm sm:text-base">1. الترويسة والنطاق الفني</h2>
+            <span id="doc-code-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">TP-NG-8300-003-001 Rev01</span>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label data-i18n="lblPermitType" class="block text-xs font-bold text-slate-700 mb-1">نوع التصريح *</label>
+              <select id="permit_type" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white">
+                <option value="STW" data-i18n="optSTW">STW — تصريح بالعمل</option>
+                <option value="LOA" data-i18n="optLOA">LOA — تحديد المسلك</option>
+                <option value="SFT" data-i18n="optSFT">SFT — تعميد بالاختبار على الضغط العالي</option>
+                <option value="WAH" data-i18n="optWAH">WAH — تصريح العمل على المرتفعات</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="lblPermitNumber" class="block text-xs font-bold text-slate-700 mb-1">رقم التصريح</label>
+              <input id="permit_number" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-slate-50" />
+            </div>
+            <div id="parent-permit-wrapper" class="hidden sm:col-span-2 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <label data-i18n="lblParentPermit" class="block text-xs font-bold text-emerald-900 mb-1">رقم الوثيقة الرئيسية المرتبطة (STW / LOA / SFT) * — إلزامي لتصريح WAH</label>
+              <input id="parent_permit_number" type="text" data-i18n-placeholder="phParentPermit" placeholder="مثال: STW-2026-00451" class="w-full rounded-xl border border-emerald-300 px-3 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label data-i18n="lblSubstation" class="block text-xs font-bold text-slate-700 mb-1">المحطة / الموقع *</label>
+              <input id="substation" type="text" data-i18n-placeholder="phSubstation" placeholder="مثال: محطة التحويل الغربية 380/110kV" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                <span data-i18n="lblSwitchingProgram">رقم البرنامج التشغيلي</span>
+                <span id="sp-req-hint" class="text-rose-600">(إلزامي في STW ولا يقبل N/A)</span>
+              </label>
+              <input id="switching_program_no" type="text" data-i18n-placeholder="phSwitchingProgram" placeholder="مثال: SP-2026-112 أو N/A" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label data-i18n="lblWorkOrder" class="block text-xs font-bold text-slate-700 mb-1">رقم أمر العمل</label>
+              <input id="work_order_no" type="text" data-i18n-placeholder="phWorkOrder" placeholder="مثال: WO-998421" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label data-i18n="lblEquipment" class="block text-xs font-bold text-slate-700 mb-1">المعدات *</label>
+              <input id="equipment" type="text" data-i18n-placeholder="phEquipment" placeholder="مثال: محول الطاقة T1 - قاطع 110kV" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label data-i18n="lblWorkDesc" class="block text-xs font-bold text-slate-700 mb-1">العمل / الاختبار المراد تنفيذه *</label>
+              <textarea id="work_or_tests_to_do" rows="2" data-i18n-placeholder="phWorkDesc" placeholder="وصف دقيق لنطاق العمل أو الاختبار..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- القسم 2: العزل والتأريض وأدوات السلامة -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-5 py-3 border-b border-slate-200">
+            <h2 data-i18n="sec2Title" class="font-extrabold text-slate-800 text-sm sm:text-base">2. العزل والتأريض وأدوات السلامة</h2>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="lblIsolationState" class="block text-xs font-bold text-slate-700 mb-1">حالة نقاط العزل *</label>
+                <select id="isolation_state" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white mb-2">
+                  <option value="" data-i18n="optSelectNoBlank">-- اختر (ممنوع الفراغ) --</option>
+                  <option value="CHECKED" data-i18n="optChecked">CHECKED (تم التحقق)</option>
+                  <option value="N_A" data-i18n="optNA">N/A (لا ينطبق)</option>
+                </select>
+                <input id="points_of_isolation" type="text" data-i18n-placeholder="phIsolation" placeholder="تفاصيل نقاط العزل أو N/A" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label data-i18n="lblCmeState" class="block text-xs font-bold text-slate-700 mb-1">حالة نقاط التأريض الرئيسية (CME) *</label>
+                <select id="cme_state" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white mb-2">
+                  <option value="" data-i18n="optSelectNoBlank">-- اختر (ممنوع الفراغ) --</option>
+                  <option value="CHECKED" data-i18n="optChecked">CHECKED (تم التحقق)</option>
+                  <option value="N_A" data-i18n="optNA">N/A (لا ينطبق)</option>
+                </select>
+                <input id="points_of_cme" type="text" data-i18n-placeholder="phCme" placeholder="تفاصيل نقاط التأريض أو N/A" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <!-- أدوات السلامة -->
+            <div>
+              <p data-i18n="lblSafetyControls" class="text-xs font-bold text-slate-700 mb-2">تطبيق أدوات السلامة (اللوحات التحذيرية / بطاقات التوقيف / الشرائط / الأقفال) *</p>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                  <label data-i18n="ctrlCN" class="block text-[11px] font-bold text-slate-600 mb-1">CN (تحذيرية)</label>
+                  <select id="ctrl_CN" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white">
+                    <option value="">--</option>
+                    <option value="CHECKED">CHECKED</option>
+                    <option value="N_A">N/A</option>
+                  </select>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                  <label data-i18n="ctrlDN" class="block text-[11px] font-bold text-slate-600 mb-1">DN (خطر)</label>
+                  <select id="ctrl_DN" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white">
+                    <option value="">--</option>
+                    <option value="CHECKED">CHECKED</option>
+                    <option value="N_A">N/A</option>
+                  </select>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                  <label data-i18n="ctrlHT" class="block text-[11px] font-bold text-slate-600 mb-1">HT (توقيف)</label>
+                  <select id="ctrl_HT" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white">
+                    <option value="">--</option>
+                    <option value="CHECKED">CHECKED</option>
+                    <option value="N_A">N/A</option>
+                  </select>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                  <label data-i18n="ctrlWT" class="block text-[11px] font-bold text-slate-600 mb-1">WT (شرائط)</label>
+                  <select id="ctrl_WT" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white">
+                    <option value="">--</option>
+                    <option value="CHECKED">CHECKED</option>
+                    <option value="N_A">N/A</option>
+                  </select>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                  <label data-i18n="ctrlSL" class="block text-[11px] font-bold text-slate-600 mb-1">SL (أقفال)</label>
+                  <select id="ctrl_SL" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white">
+                    <option value="">--</option>
+                    <option value="CHECKED">CHECKED</option>
+                    <option value="N_A">N/A</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="sft-lock-alert" data-i18n="sftLockAlert" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs font-bold">
+              تنبيه معتمد لنموذج SFT: يُمنع كتابة أرقام الأقفال في تعميد بالاختبار على الضغط العالي، وتم تعطيل الحقل تلقائياً.
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="lblLockNumbers" class="block text-xs font-bold text-slate-700 mb-1">أرقام الأقفال (Lock Numbers — مفصولة بفاصلة)</label>
+                <input id="lock_numbers" type="text" placeholder="L-401, L-402" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-200 disabled:cursor-not-allowed" />
+              </div>
+              <div id="sft-suspended-wrapper" class="hidden">
+                <label data-i18n="lblSuspendedDocs" class="block text-xs font-bold text-amber-900 mb-1">أرقام وثائق السلامة التي تم إيقافها (خاص بـ SFT)</label>
+                <input id="suspended_safety_docs" type="text" placeholder="STW-2026-00412" class="w-full rounded-xl border border-amber-300 px-3 py-2 text-sm bg-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- القسم 3: الأطراف والاعتمادات -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-5 py-3 border-b border-slate-200">
+            <h2 data-i18n="sec3Title" class="font-extrabold text-slate-800 text-sm sm:text-base">3. الأطراف والاعتمادات</h2>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label data-i18n="lblIssuerName" class="block text-xs font-bold text-slate-700 mb-1">اسم المُصدر (Issuer) *</label>
+                <input id="issuer_name" type="text" data-i18n-placeholder="phFullName" placeholder="الاسم الكامل" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label data-i18n="lblIssuerId" class="block text-xs font-bold text-slate-700 mb-1">الرقم الوظيفي للمُصدر</label>
+                <input id="issuer_id_no" type="text" placeholder="104521" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label data-i18n="lblControlEng" class="block text-xs font-bold text-slate-700 mb-1">اسم مهندس التحكم (RCC)</label>
+                <input id="control_engineer_name" type="text" data-i18n-placeholder="phControlEng" placeholder="مثال: خالد الغامدي" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+              <div>
+                <label data-i18n="lblReceiverCat" class="block text-xs font-bold text-slate-700 mb-1">تصنيف المستلم (Receiver) *</label>
+                <select id="receiver_category" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-bold">
+                  <option value="NATIONAL_GRID" data-i18n="optNG">الشركة الوطنية لنقل الكهرباء (National Grid)</option>
+                  <option value="CONTRACTOR" data-i18n="optContractor">المقاول (Contractor)</option>
+                  <option value="GENERATION" data-i18n="optGeneration">التوليد (Generation)</option>
+                  <option value="DISTRIBUTION" data-i18n="optDistribution">التوزيع (Distribution)</option>
+                </select>
+              </div>
+              <div>
+                <label data-i18n="lblReceiverName" class="block text-xs font-bold text-slate-700 mb-1">اسم المستلم *</label>
+                <input id="receiver_name" type="text" data-i18n-placeholder="phFullName" placeholder="الاسم الكامل" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label data-i18n="lblReceiverId" class="block text-xs font-bold text-slate-700 mb-1">الرقم الوظيفي للمستلم</label>
+                <input id="receiver_id_no" type="text" placeholder="208734" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <!-- موافقات المقاول -->
+            <div id="contractor-approvals-wrapper" class="hidden bg-indigo-50 border border-indigo-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div data-i18n="contractorApprovalsTitle" class="sm:col-span-2 text-xs font-bold text-indigo-900">
+                موافقات إلزامية عند اختيار المستلم مقاولاً (Contractor):
+              </div>
+              <div>
+                <label data-i18n="lblConcernedDiv" class="block text-xs font-bold text-indigo-800 mb-1">موافقة الدائرة المعنية (الاسم/الرقم) *</label>
+                <input id="concerned_div_approver" type="text" placeholder="Eng. M. Salem - 10221" class="w-full rounded-xl border border-indigo-300 px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label data-i18n="lblProjectDep" class="block text-xs font-bold text-indigo-800 mb-1">موافقة إدارة المشاريع (الاسم/الرقم) *</label>
+                <input id="project_dep_approver" type="text" placeholder="Eng. F. Alotaibi - 10994" class="w-full rounded-xl border border-indigo-300 px-3 py-2 text-sm bg-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- القسم 4: الإقرارات الموحدة وقائمة فحص WAH -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-5 py-3 border-b border-slate-200">
+            <h2 data-i18n="sec4Title" class="font-extrabold text-slate-800 text-sm sm:text-base">4. الإقرارات الموحدة (يُمنع ترك أي بند فارغاً)</h2>
+          </div>
+          <div class="p-5 space-y-4">
+            <div id="core-declarations-list" class="grid grid-cols-1 gap-2.5"></div>
+
+            <!-- قائمة فحص العمل على المرتفعات WAH -->
+            <div id="wah-checklist-wrapper" class="hidden pt-4 border-t border-slate-200 space-y-2.5">
+              <h3 data-i18n="wahChecklistTitle" class="text-sm font-extrabold text-emerald-800">قائمة فحص العمل على المرتفعات (WAH Checklist — YES / N/A)</h3>
+              <div id="wah-checklist-items" class="grid grid-cols-1 gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- القسم 5: الإغلاق والتعليق والاستئناف -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-5 py-3 border-b border-slate-200">
+            <h2 data-i18n="sec5Title" class="font-extrabold text-slate-800 text-sm sm:text-base">5. الإغلاق / الإلغاء / التعليق / الاستئناف</h2>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label data-i18n="lblClosureAction" class="block text-xs font-bold text-slate-700 mb-1">الإجراء / الحالة</label>
+              <select id="closure_action" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="ACTIVE" data-i18n="optActive">نشط (ACTIVE)</option>
+                <option value="CLOSED" data-i18n="optClosed">إغلاق (CLOSED)</option>
+                <option value="HOLD" data-i18n="optHold">توقيف مؤقت (HOLD)</option>
+                <option value="CANCELLED" data-i18n="optCancelled">إلغاء (CANCELLED)</option>
+                <option value="RESUME" data-i18n="optResume">استئناف (RESUME)</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="lblRfeStatus" class="block text-xs font-bold text-slate-700 mb-1">حالة الجاهزية للتشغيل</label>
+              <select id="rfe_status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="N_A" data-i18n="optRfeNA">N/A (غير منطبق حالياً)</option>
+                <option value="RFE" data-i18n="optRfeYes">RFE (جاهزة للتشغيل)</option>
+                <option value="NOT_RFE" data-i18n="optRfeNo">NOT_RFE (غير جاهزة للتشغيل)</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="lblWorkersWithdrawn" class="block text-xs font-bold text-slate-700 mb-1">سحب العمال</label>
+              <select id="workers_withdrawn" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="N_A">N/A</option>
+                <option value="CHECKED">CHECKED</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="lblToolsRemoved" class="block text-xs font-bold text-slate-700 mb-1">إزالة العدد والمواد</label>
+              <select id="tools_removed" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="N_A">N/A</option>
+                <option value="CHECKED">CHECKED</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- القسم 6: تأكيد الجاهزية النهائية -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-5 py-3 border-b border-slate-200">
+            <h2 data-i18n="sec6Title" class="font-extrabold text-slate-800 text-sm sm:text-base">6. تأكيد الجاهزية النهائية بعد انتهاء العمل</h2>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label data-i18n="lblVerifierRole" class="block text-xs font-bold text-slate-700 mb-1">صفة المُؤكِّد</label>
+              <select id="final_verifier_role" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="NWO" data-i18n="optNWO">مشغل الشبكة (NWO)</option>
+                <option value="Permit Issuer" data-i18n="optPermitIssuer">مصدر التصريح (Permit Issuer)</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="lblVerifierName" class="block text-xs font-bold text-slate-700 mb-1">الاسم</label>
+              <input id="final_verifier_name" type="text" data-i18n-placeholder="phFullName" placeholder="الاسم الكامل" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label data-i18n="lblVerifierId" class="block text-xs font-bold text-slate-700 mb-1">الرقم الوظيفي</label>
+              <input id="final_verifier_id" type="text" placeholder="104521" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار الحفظ والمعاينة -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span data-i18n="btnSavePermit">تحقق وحفظ التصريح</span>
+          </button>
+          <button id="btn-preview-current" type="button" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span data-i18n="btnPreviewPrint">معاينة / طباعة التصريح الحالي</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- لوحة محرك التحقق الآلي الفوري (4 أعمدة) -->
+      <aside class="xl:col-span-4 xl:sticky xl:top-24 space-y-4">
+        <div id="validation-card" class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 overflow-hidden">
+          <div id="validation-header" class="px-5 py-4 bg-slate-800 text-white flex items-center justify-between">
+            <div>
+              <h3 data-i18n="valTitle" class="font-extrabold text-base">محرك التحقق الآلي الفوري</h3>
+              <p class="text-xs text-slate-300">Live Compliance Validation Engine</p>
+            </div>
+            <span id="validation-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-600 text-white">...</span>
+          </div>
+          <div class="p-5 space-y-3">
+            <div id="validation-summary" class="text-xs font-bold text-slate-600"></div>
+            <ul id="validation-errors" class="space-y-2 text-xs"></ul>
+          </div>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-sky-900 space-y-1.5">
+          <p data-i18n="noteTitle" class="font-extrabold">تذكير سريع:</p>
+          <p data-i18n="note1">• يتم حفظ التصاريح محلياً في المتصفح (localStorage).</p>
+          <p data-i18n="note2">• يمكنك حفظ التصريح حتى لو كان به أخطاء ليظهر في السجل بحالة غير مطابق للمراجعة.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- التبويب 2: رفع وتدقيق وثيقة التصريح آلياً -->
+    <section id="tab-upload" class="tab-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- منطقة الرفع والمعاينة (7 أعمدة) -->
+      <div class="xl:col-span-7 space-y-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+            <div>
+              <h2 data-i18n="uploadTitle" class="font-extrabold text-base">رفع وثيقة التصريح والتدقيق الآلي</h2>
+              <p data-i18n="uploadSubtitle" class="text-xs text-slate-300">يدعم PDF, JPG, PNG, JPEG, WEBP, DOC, DOCX, TXT, JSON, CSV</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">AI + Parser</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- Dropzone -->
+            <div id="file-dropzone" class="border-2 border-dashed border-slate-300 hover:border-sky-500 rounded-2xl p-8 text-center cursor-pointer transition bg-slate-50">
+              <input id="file-input" type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.txt,.json,.csv" />
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <p data-i18n="dropzoneTitle" class="font-extrabold text-slate-800 text-sm">اسحب وأفلت وثيقة التصريح هنا أو انقر للاختيار</p>
+              <p data-i18n="dropzoneHint" class="text-xs text-slate-500 mt-1">الصيغ المدعومة: PDF, PNG, JPG, JPEG, WEBP, DOC, DOCX, TXT, JSON, CSV</p>
+            </div>
+
+            <!-- معلومات الملف المرفوع -->
+            <div id="uploaded-file-info" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0" id="file-ext-badge">PDF</div>
+                <div class="min-w-0">
+                  <p id="file-name-display" class="text-sm font-bold text-slate-900 truncate">-</p>
+                  <p id="file-meta-display" class="text-xs text-slate-500">-</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-run-audit" type="button" data-i18n="btnRunAudit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+                  بدء التدقيق الآلي
+                </button>
+                <button id="btn-remove-file" type="button" data-i18n="btnRemoveFile" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                  إزالة
+                </button>
+              </div>
+            </div>
+
+            <!-- مؤشر التحميل -->
+            <div id="audit-loading" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-4 flex items-center gap-3 text-sky-900 text-sm font-bold">
+              <svg class="w-5 h-5 animate-spin text-sky-600" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              <span data-i18n="auditLoadingText">جاري تحليل الوثيقة ومطابقة الحقول مع قواعد السلامة المعتمدة...</span>
+            </div>
+
+            <!-- معاينة الملف -->
+            <div id="file-preview-container" class="hidden space-y-2">
+              <h3 data-i18n="previewTitle" class="text-xs font-extrabold text-slate-700">معاينة الوثيقة المرفوعة</h3>
+              <div id="file-preview-box" class="border border-slate-200 rounded-xl overflow-hidden bg-slate-100 max-h-[420px] overflow-y-auto p-2 flex items-center justify-center"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تقرير التدقيق الآلي وتعبئة النموذج (5 أعمدة) -->
+      <div class="xl:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div id="audit-report-header" class="px-5 py-4 bg-slate-800 text-white flex items-center justify-between">
+            <div>
+              <h3 data-i18n="auditReportTitle" class="font-extrabold text-base">تقرير التدقيق الآلي للوثيقة</h3>
+              <p data-i18n="auditReportSubtitle" class="text-xs text-slate-300">نتائج المطابقة واستخراج الحقول</p>
+            </div>
+            <span id="audit-status-badge" data-i18n="auditWaiting" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-600 text-white">بانتظار ملف</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <div id="audit-report-body" class="text-xs text-slate-500 font-semibold leading-relaxed" data-i18n="auditPlaceholder">
+              قم برفع وثيقة تصريح العمل (PDF أو صورة أو JSON/TXT/CSV/DOCX) ثم اضغط "بدء التدقيق الآلي" لاستخراج البيانات وفحص المطابقة وتعبئة النموذج تلقائياً.
+            </div>
+
+            <!-- نتائج الحقول المستخرجة -->
+            <div id="audit-extracted-fields" class="hidden space-y-2">
+              <h4 data-i18n="extractedFieldsTitle" class="text-xs font-extrabold text-slate-800">البيانات المستخرجة من الوثيقة:</h4>
+              <div id="audit-extracted-list" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1.5 max-h-56 overflow-y-auto"></div>
+            </div>
+
+            <!-- قائمة الملاحظات والأخطاء -->
+            <ul id="audit-errors-list" class="space-y-2 text-xs"></ul>
+
+            <!-- أزرار الإجراء بعد التدقيق -->
+            <div id="audit-actions" class="hidden flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+              <button id="btn-apply-to-form" type="button" data-i18n="btnApplyToForm" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow transition">
+                تعبئة النموذج الموحد والانتقال إليه
+              </button>
+              <button id="btn-save-audited" type="button" data-i18n="btnSaveAudited" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                حفظ في سجل التصاريح
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التبويب 3: سجل التصاريح -->
+    <section id="tab-records" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex flex-wrap gap-2 flex-1">
+          <input id="filter-search" type="text" data-i18n-placeholder="phSearch" placeholder="بحث برقم التصريح أو المحطة أو المعدات..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <select id="filter-type" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="ALL" data-i18n="optAllTypes">جميع الأنواع</option>
+            <option value="STW">STW</option>
+            <option value="LOA">LOA</option>
+            <option value="SFT">SFT</option>
+            <option value="WAH">WAH</option>
+          </select>
+          <select id="filter-status" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="ALL" data-i18n="optAllStatus">جميع حالات المطابقة</option>
+            <option value="VALID" data-i18n="optValidOnly">مطابق / معتمد</option>
+            <option value="INVALID" data-i18n="optInvalidOnly">به أخطاء مطابقة</option>
+            <option value="HOLD" data-i18n="optHoldOnly">معلق (Hold)</option>
+          </select>
+        </div>
+        <button id="btn-clear-records" data-i18n="btnClearRecords" type="button" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+          مسح السجل
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-sm" id="records-table">
+          <thead class="bg-slate-100 text-slate-700 text-xs font-extrabold border-b border-slate-200">
+            <tr>
+              <th data-i18n="thPermitNo" class="px-4 py-3 text-start">رقم التصريح</th>
+              <th data-i18n="thType" class="px-4 py-3 text-start">النوع</th>
+              <th data-i18n="thSubstation" class="px-4 py-3 text-start">المحطة / المعدات</th>
+              <th data-i18n="thReceiver" class="px-4 py-3 text-start">المستلم</th>
+              <th data-i18n="thCompliance" class="px-4 py-3 text-start">المطابقة</th>
+              <th data-i18n="thOpStatus" class="px-4 py-3 text-start">الحالة التشغيلية</th>
+              <th data-i18n="thActions" class="px-4 py-3 text-start">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- التبويب 4: مصفوفة قواعد التحقق -->
+    <section id="tab-rules" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-5 py-4 bg-slate-900 text-white">
+          <h2 data-i18n="rulesTitle" class="font-extrabold text-base">مصفوفة قواعد التحقق المعتمدة للنماذج الموحدة</h2>
+          <p data-i18n="rulesSubtitle" class="text-xs text-slate-300">يتم تطبيق هذه القواعد آلياً على كل تصريح قبل الاعتماد والحفظ</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-100 text-slate-700 text-xs font-extrabold border-b border-slate-200">
+              <tr>
+                <th data-i18n="rColRule" class="px-4 py-3 text-start">القاعدة</th>
+                <th class="px-4 py-3 text-start">STW</th>
+                <th class="px-4 py-3 text-start">LOA</th>
+                <th class="px-4 py-3 text-start">SFT</th>
+                <th class="px-4 py-3 text-start">WAH</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs font-semibold">
+              <tr>
+                <td data-i18n="rRefDoc" class="px-4 py-3 font-bold text-slate-900">الوثيقة المرجعية</td>
+                <td class="px-4 py-3 font-mono">TP-NG-8300-003-001 Rev01</td>
+                <td class="px-4 py-3 font-mono">TP-NG-8300-003-004 Rev02</td>
+                <td class="px-4 py-3 font-mono">TP-NG-8300-003-002 Rev01</td>
+                <td class="px-4 py-3 font-mono">TP-NG-8300-003-007</td>
+              </tr>
+              <tr>
+                <td data-i18n="rSP" class="px-4 py-3 font-bold text-slate-900">رقم البرنامج التشغيلي</td>
+                <td data-i18n="rSTW_SP" class="px-4 py-3 text-rose-700">إلزامي (لا يقبل N/A)</td>
+                <td data-i18n="rLOA_SP" class="px-4 py-3 text-sky-700">إلزامي أو N/A (بدون برنامج)</td>
+                <td data-i18n="rSFT_SP" class="px-4 py-3 text-slate-700">إلزامي</td>
+                <td data-i18n="rWAH_SP" class="px-4 py-3 text-slate-500">مرتبط بالوثيقة الرئيسية</td>
+              </tr>
+              <tr>
+                <td data-i18n="rLocks" class="px-4 py-3 font-bold text-slate-900">أرقام الأقفال (Lock Numbers)</td>
+                <td data-i18n="rLockReq" class="px-4 py-3 text-sky-700">إلزامي عند SL = CHECKED</td>
+                <td data-i18n="rLockReq" class="px-4 py-3 text-sky-700">إلزامي عند SL = CHECKED</td>
+                <td data-i18n="rSFT_Lock" class="px-4 py-3 text-rose-700 bg-rose-50">ممنوع (حقل معطل/فارغ)</td>
+                <td data-i18n="rNA" class="px-4 py-3 text-slate-500">غير منطبق</td>
+              </tr>
+              <tr>
+                <td data-i18n="rRecCat" class="px-4 py-3 font-bold text-slate-900">فئة المستلم</td>
+                <td data-i18n="rRecAny" class="px-4 py-3">الشركة / مقاول / غيره</td>
+                <td data-i18n="rRecAny" class="px-4 py-3">الشركة / مقاول / غيره</td>
+                <td data-i18n="rSFT_Rec" class="px-4 py-3 text-amber-800 bg-amber-50">موظف الشركة فقط (National Grid)</td>
+                <td data-i18n="rRecAny" class="px-4 py-3">الشركة / مقاول / غيره</td>
+              </tr>
+              <tr>
+                <td data-i18n="rContractor" class="px-4 py-3 font-bold text-slate-900">موافقات المقاول</td>
+                <td data-i18n="rConReq" class="px-4 py-3">إلزامية عند اختيار مقاول</td>
+                <td data-i18n="rConReq" class="px-4 py-3">إلزامية عند اختيار مقاول</td>
+                <td data-i18n="rNA" class="px-4 py-3 text-slate-400">لا ينطبق</td>
+                <td data-i18n="rConReq" class="px-4 py-3">إلزامية عند اختيار مقاول</td>
+              </tr>
+              <tr>
+                <td data-i18n="rParent" class="px-4 py-3 font-bold text-slate-900">الوثيقة الرئيسية المرتبطة</td>
+                <td data-i18n="rNotReq" class="px-4 py-3 text-slate-400">غير مطلوبة</td>
+                <td data-i18n="rNotReq" class="px-4 py-3 text-slate-400">غير مطلوبة</td>
+                <td data-i18n="rSFT_Conflict" class="px-4 py-3 text-amber-800">تمنع وجود وثيقة نشطة متعارضة</td>
+                <td data-i18n="rWAH_Parent" class="px-4 py-3 text-emerald-800 bg-emerald-50">إلزامية (STW / LOA / SFT)</td>
+              </tr>
+              <tr>
+                <td data-i18n="rDecls" class="px-4 py-3 font-bold text-slate-900">الإقرارات وقوائم الفحص</td>
+                <td data-i18n="rCheckNA" class="px-4 py-3">CHECKED أو N/A فقط</td>
+                <td data-i18n="rCheckNA" class="px-4 py-3">CHECKED أو N/A فقط</td>
+                <td data-i18n="rCheckNA" class="px-4 py-3">CHECKED أو N/A فقط</td>
+                <td data-i18n="rWAH_Check" class="px-4 py-3 text-emerald-800">إقرارات + قائمة فحص YES / N/A</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- التبويب 5: لوحة المسؤول وإدارة الصلاحيات -->
+    <section id="tab-admin" class="tab-panel hidden space-y-6">
+
+      <!-- رسالة عدم وجود صلاحية إذا تم الدخول كمستخدم غير مسؤول -->
+      <div id="admin-access-denied" class="hidden bg-rose-50 border-2 border-rose-200 rounded-2xl p-8 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 data-i18n="adminDeniedTitle" class="text-base font-extrabold text-rose-900">صلاحية الوصول مقيدة</h3>
+        <p data-i18n="adminDeniedDesc" class="text-xs font-semibold text-rose-700">المستخدم الحالي لا يملك صلاحية إدارة المستخدمين والصلاحيات. يرجى التبديل إلى حساب مدير النظام من الشريط العلوي.</p>
+      </div>
+
+      <div id="admin-panel-content" class="space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- نموذج إضافة / تعديل مستخدم (5 أعمدة) -->
+          <form id="user-form" class="xl:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div>
+                <h2 id="user-form-title" data-i18n="adminFormTitle" class="font-extrabold text-sm sm:text-base">إضافة مستخدم ومنح صلاحيات</h2>
+                <p data-i18n="adminFormSubtitle" class="text-xs text-slate-300">تحديد الدور ومصفوفة الصلاحيات التفصيلية</p>
+              </div>
+              <input type="hidden" id="edit_user_id" value="" />
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label data-i18n="lblUserFullName" class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
+                  <input id="usr_name" type="text" required data-i18n-placeholder="phUserFullName" placeholder="مثال: يحيى الرمثى" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label data-i18n="lblUserEmpId" class="block text-xs font-bold text-slate-700 mb-1">الرقم الوظيفي *</label>
+                  <input id="usr_emp_id" type="text" required placeholder="100002" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono" />
+                </div>
+                <div>
+                  <label data-i18n="lblUserContact" class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني / الجوال</label>
+                  <input id="usr_contact" type="text" placeholder="user@se.com.sa / 05XXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label data-i18n="lblUserDept" class="block text-xs font-bold text-slate-700 mb-1">القطاع / الإدارة</label>
+                  <input id="usr_dept" type="text" data-i18n-placeholder="phUserDept" placeholder="صيانة الأصول - نقل الكهرباء" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label data-i18n="lblUserRole" class="block text-xs font-bold text-slate-700 mb-1">الدور الوظيفي (Role) *</label>
+                  <select id="usr_role" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold bg-white">
+                    <option value="ADMIN" data-i18n="roleADMIN">مدير النظام (Admin)</option>
+                    <option value="ISSUER" data-i18n="roleISSUER">مُصدر تصريح (Issuer)</option>
+                    <option value="SAFETY" data-i18n="roleSAFETY">مفتش سلامة (Safety Inspector)</option>
+                    <option value="APPROVER" data-i18n="roleAPPROVER">معتمد (Approver)</option>
+                    <option value="RECEIVER" data-i18n="roleRECEIVER">مستلم (Receiver)</option>
+                    <option value="VIEWER" data-i18n="roleVIEWER">مشاهد فقط (Viewer)</option>
+                  </select>
+                </div>
+                <div>
+                  <label data-i18n="lblUserStatus" class="block text-xs font-bold text-slate-700 mb-1">حالة الحساب *</label>
+                  <select id="usr_status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold bg-white">
+                    <option value="ACTIVE" data-i18n="statusACTIVE">نشط (Active)</option>
+                    <option value="SUSPENDED" data-i18n="statusSUSPENDED">موقوف (Suspended)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- مصفوفة الصلاحيات التفصيلية -->
+              <div class="pt-3 border-t border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span data-i18n="lblPermMatrix" class="text-xs font-extrabold text-slate-800">مصفوفة الصلاحيات الممنوحة:</span>
+                  <button id="btn-apply-role-defaults" type="button" data-i18n="btnRoleDefaults" class="text-[11px] font-bold text-sky-700 hover:underline">تطبيق افتراضيات الدور</button>
+                </div>
+                <div id="user-permissions-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="submit" id="btn-save-user" data-i18n="btnSaveUser" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow transition">
+                  حفظ المستخدم والصلاحيات
+                </button>
+                <button type="button" id="btn-cancel-edit-user" data-i18n="btnCancelEdit" class="hidden py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+                  إلغاء التعديل
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- جدول المستخدمين وسجل تغييرات الصلاحيات (7 أعمدة) -->
+          <div class="xl:col-span-7 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+                <div>
+                  <h3 data-i18n="usersTableTitle" class="font-extrabold text-sm text-slate-900">المستخدمون والصلاحيات المسجلة</h3>
+                  <p data-i18n="usersTableSubtitle" class="text-xs text-slate-500">إدارة الحسابات النشطة والموقوفة وتعديل الأدوار</p>
+                </div>
+                <input id="usr-search" type="text" data-i18n-placeholder="phSearchUsers" placeholder="بحث بالاسم أو الرقم الوظيفي..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs w-full sm:w-56 bg-white" />
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
+                    <tr>
+                      <th data-i18n="thUser" class="px-4 py-3 text-start">المستخدم</th>
+                      <th data-i18n="thRole" class="px-3 py-3 text-start">الدور</th>
+                      <th data-i18n="thPermsCount" class="px-3 py-3 text-start">الصلاحيات</th>
+                      <th data-i18n="thUserStatus" class="px-3 py-3 text-start">الحالة</th>
+                      <th data-i18n="thActions" class="px-4 py-3 text-start">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- سجل تغييرات الصلاحيات (Audit Log) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="px-5 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                <h3 data-i18n="auditLogTitle" class="font-extrabold text-xs sm:text-sm text-slate-800">سجل تغييرات الصلاحيات والمستخدمين (Audit Log)</h3>
+                <span id="audit-log-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0</span>
+              </div>
+              <div id="admin-audit-log-list" class="p-4 max-h-60 overflow-y-auto space-y-2 text-xs"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة معاينة وطباعة التصريح الموحد -->
+  <div id="print-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3 bg-slate-900 text-white flex items-center justify-between no-print">
+        <span data-i18n="modalPrintTitle" class="font-extrabold text-sm">معاينة التصريح الموحد للطباعة</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-do-print" data-i18n="btnDoPrint" type="button" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold">طباعة PDF / ورقي</button>
+          <button id="btn-close-modal" data-i18n="btnCloseModal" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">إغلاق</button>
+        </div>
+      </div>
+      <div id="print-modal-content" class="p-6 overflow-y-auto text-sm space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- التذييل الرسمي للمنصة -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="space-y-1 text-center sm:text-start">
+        <p data-i18n="footerTitle" class="font-extrabold text-white">منصة تصاريح العمل الموحدة (PTW) — نسخة رسمية معتمدة</p>
+        <p data-i18n="footerSubtitle" class="text-slate-400">متوافقة مع إجراءات السلامة الموحدة: TP-NG-8300-003 (STW • LOA • SFT • WAH)</p>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-emerald-300 font-bold" data-i18n="footerCompliance">مطابق للمعايير المعتمدة ✓</span>
+        <span>© 2026 National Grid SA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. قاموس الترجمة الكامل (العربية / الإنجليزية)
+    // =========================================================================
+    let currentLang = 'ar';
+
+    const I18N = {
+      ar: {
+        appTitle: 'منصة تصاريح العمل الموحدة (PTW)',
+        appSubtitle: 'التحقق الآلي من المطابقة وفق النماذج المعتمدة: STW • LOA • SFT • WAH',
+        officialBadge: 'نظام رسمي معتمد',
+        officialOrg: 'الشركة الوطنية لنقل الكهرباء - قطاع الاتصالات / إدارة الصيانة الميدانية / مجموعة السلامة',
+        footerTitle: 'منصة تصاريح العمل الموحدة (PTW) — نسخة رسمية معتمدة',
+        footerSubtitle: 'متوافقة مع إجراءات السلامة الموحدة: TP-NG-8300-003 (STW • LOA • SFT • WAH)',
+        footerCompliance: 'مطابق للمعايير المعتمدة ✓',
+        printOfficialHeader: 'وثيقة تصريح عمل رسمية معتمدة',
+        printSigIssuer: 'توقيع المُصدر (Issuer)',
+        printSigReceiver: 'توقيع المستلم (Receiver)',
+        printSigRCC: 'اعتماد مهندس التحكم (RCC)',
+        btnLoadValid: 'تعبئة مثال صحيح',
+        btnLoadInvalid: 'تعبئة مثال خاطئ',
+        btnReset: 'إعادة تعيين',
+        kpiTotal: 'إجمالي التصاريح',
+        kpiAll: 'الكل',
+        kpiApproved: 'المطابقة / المعتمدة',
+        kpiRejected: 'بها أخطاء مطابقة',
+        kpiHold: 'المعلقة (Hold)',
+        kpiDistribution: 'التوزيع حسب النوع',
+        tabCreate: 'إنشاء تصريح جديد',
+        tabUpload: 'رفع وتدقيق وثيقة آلياً',
+        tabRecords: 'سجل التصاريح',
+        tabRules: 'قواعد التحقق المعتمدة',
+        tabAdmin: 'المسؤول والصلاحيات',
+        adminDeniedTitle: 'صلاحية الوصول مقيدة',
+        adminDeniedDesc: 'المستخدم الحالي لا يملك صلاحية إدارة المستخدمين والصلاحيات. يرجى التبديل إلى حساب مدير النظام من الشريط العلوي.',
+        adminFormTitle: 'إضافة مستخدم ومنح صلاحيات',
+        adminFormTitleEdit: 'تعديل بيانات وصلاحيات المستخدم',
+        adminFormSubtitle: 'تحديد الدور ومصفوفة الصلاحيات التفصيلية',
+        lblUserFullName: 'الاسم الكامل *',
+        phUserFullName: 'مثال: يحيى الرمثى',
+        lblUserEmpId: 'الرقم الوظيفي *',
+        lblUserContact: 'البريد الإلكتروني / الجوال',
+        lblUserDept: 'القطاع / الإدارة',
+        phUserDept: 'صيانة الأصول - نقل الكهرباء',
+        lblUserRole: 'الدور الوظيفي (Role) *',
+        lblUserStatus: 'حالة الحساب *',
+        roleADMIN: 'مدير النظام (Admin)',
+        roleISSUER: 'مُصدر تصريح (Issuer)',
+        roleSAFETY: 'مفتش سلامة (Safety Inspector)',
+        roleAPPROVER: 'معتمد (Approver)',
+        roleRECEIVER: 'مستلم (Receiver)',
+        roleVIEWER: 'مشاهد فقط (Viewer)',
+        statusACTIVE: 'نشط (Active)',
+        statusSUSPENDED: 'موقوف (Suspended)',
+        lblPermMatrix: 'مصفوفة الصلاحيات الممنوحة:',
+        btnRoleDefaults: 'تطبيق افتراضيات الدور',
+        btnSaveUser: 'حفظ المستخدم والصلاحيات',
+        btnUpdateUser: 'تحديث المستخدم',
+        btnCancelEdit: 'إلغاء التعديل',
+        usersTableTitle: 'المستخدمون والصلاحيات المسجلة',
+        usersTableSubtitle: 'إدارة الحسابات النشطة والموقوفة وتعديل الأدوار',
+        phSearchUsers: 'بحث بالاسم أو الرقم الوظيفي...',
+        thUser: 'المستخدم',
+        thRole: 'الدور',
+        thPermsCount: 'الصلاحيات',
+        thUserStatus: 'الحالة',
+        auditLogTitle: 'سجل تغييرات الصلاحيات والمستخدمين (Audit Log)',
+        btnEdit: 'تعديل',
+        btnDelete: 'حذف',
+        btnToggleStatus: 'تغيير الحالة',
+        msgNoPerm: 'ليس لديك صلاحية لتنفيذ هذا الإجراء حسب دورك الحالي.',
+        msgUserSaved: 'تم حفظ بيانات المستخدم والصلاحيات بنجاح.',
+        msgUserDeleted: 'تم حذف المستخدم من النظام.',
+        msgCannotDeleteLastAdmin: 'لا يمكن حذف آخر مدير نظام (Admin) نشط.',
+        msgEmptyAuditLog: 'لا توجد تغييرات مسجلة بعد.',
+        sec1Title: '1. الترويسة والنطاق الفني',
+        sec2Title: '2. العزل والتأريض وأدوات السلامة',
+        sec3Title: '3. الأطراف والاعتمادات',
+        sec4Title: '4. الإقرارات الموحدة (يُمنع ترك أي بند فارغاً)',
+        sec5Title: '5. الإغلاق / الإلغاء / التعليق / الاستئناف',
+        sec6Title: '6. تأكيد الجاهزية النهائية بعد انتهاء العمل',
+        lblPermitType: 'نوع التصريح *',
+        optSTW: 'STW — تصريح بالعمل',
+        optLOA: 'LOA — تحديد المسلك',
+        optSFT: 'SFT — تعميد بالاختبار على الضغط العالي',
+        optWAH: 'WAH — تصريح العمل على المرتفعات',
+        lblPermitNumber: 'رقم التصريح',
+        lblParentPermit: 'رقم الوثيقة الرئيسية المرتبطة (STW / LOA / SFT) * — إلزامي لتصريح WAH',
+        phParentPermit: 'مثال: STW-2026-00451',
+        lblSubstation: 'المحطة / الموقع *',
+        phSubstation: 'مثال: محطة التحويل الغربية 380/110kV',
+        lblSwitchingProgram: 'رقم البرنامج التشغيلي',
+        phSwitchingProgram: 'مثال: SP-2026-112 أو N/A',
+        lblWorkOrder: 'رقم أمر العمل',
+        phWorkOrder: 'مثال: WO-998421',
+        lblEquipment: 'المعدات *',
+        phEquipment: 'مثال: محول الطاقة T1 - قاطع 110kV',
+        lblWorkDesc: 'العمل / الاختبار المراد تنفيذه *',
+        phWorkDesc: 'وصف دقيق لنطاق العمل أو الاختبار...',
+        lblIsolationState: 'حالة نقاط العزل *',
+        lblCmeState: 'حالة نقاط التأريض الرئيسية (CME) *',
+        optSelectNoBlank: '-- اختر (ممنوع الفراغ) --',
+        optChecked: 'CHECKED (تم التحقق)',
+        optNA: 'N/A (لا ينطبق)',
+        phIsolation: 'تفاصيل نقاط العزل أو N/A',
+        phCme: 'تفاصيل نقاط التأريض أو N/A',
+        lblSafetyControls: 'تطبيق أدوات السلامة (اللوحات التحذيرية / بطاقات التوقيف / الشرائط / الأقفال) *',
+        ctrlCN: 'CN (تحذيرية)',
+        ctrlDN: 'DN (خطر)',
+        ctrlHT: 'HT (توقيف)',
+        ctrlWT: 'WT (شرائط)',
+        ctrlSL: 'SL (أقفال)',
+        sftLockAlert: 'تنبيه معتمد لنموذج SFT: يُمنع كتابة أرقام الأقفال في تعميد بالاختبار على الضغط العالي، وتم تعطيل الحقل تلقائياً.',
+        lblLockNumbers: 'أرقام الأقفال (Lock Numbers — مفصولة بفاصلة)',
+        lblSuspendedDocs: 'أرقام وثائق السلامة التي تم إيقافها (خاص بـ SFT)',
+        lblIssuerName: 'اسم المُصدر (Issuer) *',
+        lblIssuerId: 'الرقم الوظيفي للمُصدر',
+        lblControlEng: 'اسم مهندس التحكم (RCC)',
+        phControlEng: 'مثال: خالد الغامدي',
+        lblReceiverCat: 'تصنيف المستلم (Receiver) *',
+        optNG: 'الشركة الوطنية لنقل الكهرباء (National Grid)',
+        optContractor: 'المقاول (Contractor)',
+        optGeneration: 'التوليد (Generation)',
+        optDistribution: 'التوزيع (Distribution)',
+        lblReceiverName: 'اسم المستلم *',
+        lblReceiverId: 'الرقم الوظيفي للمستلم',
+        phFullName: 'الاسم الكامل',
+        contractorApprovalsTitle: 'موافقات إلزامية عند اختيار المستلم مقاولاً (Contractor):',
+        lblConcernedDiv: 'موافقة الدائرة المعنية (الاسم/الرقم) *',
+        lblProjectDep: 'موافقة إدارة المشاريع (الاسم/الرقم) *',
+        wahChecklistTitle: 'قائمة فحص العمل على المرتفعات (WAH Checklist — YES / N/A)',
+        lblClosureAction: 'الإجراء / الحالة',
+        optActive: 'نشط (ACTIVE)',
+        optClosed: 'إغلاق (CLOSED)',
+        optHold: 'توقيف مؤقت (HOLD)',
+        optCancelled: 'إلغاء (CANCELLED)',
+        optResume: 'استئناف (RESUME)',
+        lblRfeStatus: 'حالة الجاهزية للتشغيل',
+        optRfeNA: 'N/A (غير منطبق حالياً)',
+        optRfeYes: 'RFE (جاهزة للتشغيل)',
+        optRfeNo: 'NOT_RFE (غير جاهزة للتشغيل)',
+        lblWorkersWithdrawn: 'سحب العمال',
+        lblToolsRemoved: 'إزالة العدد والمواد',
+        lblVerifierRole: 'صفة المُؤكِّد',
+        optNWO: 'مشغل الشبكة (NWO)',
+        optPermitIssuer: 'مصدر التصريح (Permit Issuer)',
+        lblVerifierName: 'الاسم',
+        lblVerifierId: 'الرقم الوظيفي',
+        btnSavePermit: 'تحقق وحفظ التصريح',
+        btnPreviewPrint: 'معاينة / طباعة التصريح الحالي',
+        valTitle: 'محرك التحقق الآلي الفوري',
+        noteTitle: 'تذكير سريع:',
+        note1: '• يتم حفظ التصاريح محلياً في المتصفح (localStorage).',
+        note2: '• يمكنك حفظ التصريح حتى لو كان به أخطاء ليظهر في السجل بحالة غير مطابق للمراجعة.',
+        uploadTitle: 'رفع وثيقة التصريح والتدقيق الآلي',
+        uploadSubtitle: 'يدعم PDF, JPG, PNG, JPEG, WEBP, DOC, DOCX, TXT, JSON, CSV',
+        dropzoneTitle: 'اسحب وأفلت وثيقة التصريح هنا أو انقر للاختيار',
+        dropzoneHint: 'الصيغ المدعومة: PDF, PNG, JPG, JPEG, WEBP, DOC, DOCX, TXT, JSON, CSV',
+        btnRunAudit: 'بدء التدقيق الآلي',
+        btnRemoveFile: 'إزالة',
+        auditLoadingText: 'جاري تحليل الوثيقة ومطابقة الحقول مع قواعد السلامة المعتمدة...',
+        previewTitle: 'معاينة الوثيقة المرفوعة',
+        auditReportTitle: 'تقرير التدقيق الآلي للوثيقة',
+        auditReportSubtitle: 'نتائج المطابقة واستخراج الحقول',
+        auditWaiting: 'بانتظار ملف',
+        auditPlaceholder: 'قم برفع وثيقة تصريح العمل (PDF أو صورة أو JSON/TXT/CSV/DOCX) ثم اضغط "بدء التدقيق الآلي" لاستخراج البيانات وفحص المطابقة وتعبئة النموذج تلقائياً.',
+        extractedFieldsTitle: 'البيانات المستخرجة من الوثيقة:',
+        btnApplyToForm: 'تعبئة النموذج الموحد والانتقال إليه',
+        btnSaveAudited: 'حفظ في سجل التصاريح',
+        phSearch: 'بحث برقم التصريح أو المحطة أو المعدات...',
+        optAllTypes: 'جميع الأنواع',
+        optAllStatus: 'جميع حالات المطابقة',
+        optValidOnly: 'مطابق / معتمد',
+        optInvalidOnly: 'به أخطاء مطابقة',
+        optHoldOnly: 'معلق (Hold)',
+        btnClearRecords: 'مسح السجل',
+        thPermitNo: 'رقم التصريح',
+        thType: 'النوع',
+        thSubstation: 'المحطة / المعدات',
+        thReceiver: 'المستلم',
+        thCompliance: 'المطابقة',
+        thOpStatus: 'الحالة التشغيلية',
+        thActions: 'الإجراءات',
+        rulesTitle: 'مصفوفة قواعد التحقق المعتمدة للنماذج الموحدة',
+        rulesSubtitle: 'يتم تطبيق هذه القواعد آلياً على كل تصريح قبل الاعتماد والحفظ',
+        rColRule: 'القاعدة',
+        rRefDoc: 'الوثيقة المرجعية',
+        rSP: 'رقم البرنامج التشغيلي',
+        rSTW_SP: 'إلزامي (لا يقبل N/A)',
+        rLOA_SP: 'إلزامي أو N/A (بدون برنامج)',
+        rSFT_SP: 'إلزامي',
+        rWAH_SP: 'مرتبط بالوثيقة الرئيسية',
+        rLocks: 'أرقام الأقفال (Lock Numbers)',
+        rLockReq: 'إلزامي عند SL = CHECKED',
+        rSFT_Lock: 'ممنوع (حقل معطل/فارغ)',
+        rNA: 'غير منطبق',
+        rRecCat: 'فئة المستلم',
+        rRecAny: 'الشركة / مقاول / غيره',
+        rSFT_Rec: 'موظف الشركة فقط (National Grid)',
+        rContractor: 'موافقات المقاول',
+        rConReq: 'إلزامية عند اختيار مقاول',
+        rParent: 'الوثيقة الرئيسية المرتبطة',
+        rNotReq: 'غير مطلوبة',
+        rSFT_Conflict: 'تمنع وجود وثيقة نشطة متعارضة',
+        rWAH_Parent: 'إلزامية (STW / LOA / SFT)',
+        rDecls: 'الإقرارات وقوائم الفحص',
+        rCheckNA: 'CHECKED أو N/A فقط',
+        rWAH_Check: 'إقرارات + قائمة فحص YES / N/A',
+        modalPrintTitle: 'معاينة التصريح الموحد للطباعة',
+        btnDoPrint: 'طباعة PDF / ورقي',
+        btnCloseModal: 'إغلاق',
+        spHintSTW: '(إلزامي في STW ولا يقبل N/A)',
+        spHintLOA: '(إلزامي أو N/A بدون برنامج تشغيلي)',
+        valBadgeValid: 'مطابق ✓',
+        valBadgeInvalid: (n) => `${n} ملاحظات`,
+        valSummaryValid: 'جميع المدخلات مطابقة للنموذج المعتمد وجاهزة للاعتماد والحفظ.',
+        valSummaryInvalid: 'تم رصد أخطاء عدم مطابقة تمنع الاعتماد النهائي:',
+        valNoErrors: 'لا توجد مخالفات أو حقول ناقصة.',
+        noRecords: 'لا توجد تصاريح مطابقة للبحث',
+        previewBtn: 'معاينة / طباعة',
+        selectOpt: '-- اختر --',
+        yesOpt: 'YES (نعم)',
+        naOpt: 'N/A (لا ينطبق)',
+        errSubstation: 'اسم المحطة / الموقع إلزامي.',
+        errEquipment: 'حقل المعدات إلزامي.',
+        errWorkDesc: 'وصف العمل / الاختبار المراد تنفيذه إلزامي.',
+        errIssuer: 'اسم المُصدر إلزامي.',
+        errReceiver: 'اسم المستلم إلزامي.',
+        errSTW_SP: 'في تصريح STW: رقم البرنامج التشغيلي إلزامي ولا يُقبل N/A.',
+        errSFT_Locks: 'في تصريح SFT: يُمنع إدخال أرقام الأقفال (يجب أن يكون فارغاً).',
+        errSFT_Rec: 'في تصريح SFT: يُحصر المستلم في موظف الشركة الوطنية لنقل الكهرباء فقط.',
+        errWAH_Parent: 'في تصريح WAH: يجب ربط التصريح برقم وثيقة رئيسية (STW / LOA / SFT).',
+        errWAH_Check: (n) => `في تصريح WAH: توجد (${n}) بنود غير محددة في قائمة فحص المرتفعات (YES / N/A).`,
+        errContractor: 'عند اختيار المستلم مقاولاً (Contractor): موافقة الدائرة المعنية وإدارة المشاريع إلزامية.',
+        errLocksReq: 'عند تفعيل أقفال السلامة (SL = CHECKED) في STW أو LOA: يجب إدخال أرقام الأقفال.',
+        errIsoState: 'يجب تحديد حالة نقاط العزل (CHECKED أو N/A).',
+        errCmeState: 'يجب تحديد حالة نقاط التأريض (CHECKED أو N/A).',
+        errSafetyCtrl: (k) => `أداة السلامة (${k}) لا يمكن تركها فارغة (اختر CHECKED أو N/A).`,
+        errEmptyDecls: (n) => `توجد (${n}) إقرارات أساسية فارغة — يجب اختيار CHECKED أو N/A لكل بند.`
+      },
+      en: {
+        appTitle: 'Unified Permit-to-Work (PTW) Platform',
+        appSubtitle: 'Automated Compliance Validation: STW • LOA • SFT • WAH',
+        officialBadge: 'Official Certified System',
+        officialOrg: 'National Grid SA - Telecom Sector / Field Maintenance Dept / Safety Group',
+        footerTitle: 'Unified Permit-to-Work (PTW) Platform — Official Certified Edition',
+        footerSubtitle: 'Compliant with unified safety procedures: TP-NG-8300-003 (STW • LOA • SFT • WAH)',
+        footerCompliance: 'Standards Compliant ✓',
+        printOfficialHeader: 'Official Certified Work Permit Document',
+        printSigIssuer: 'Issuer Signature',
+        printSigReceiver: 'Receiver Signature',
+        printSigRCC: 'Control Engineer (RCC) Approval',
+        btnLoadValid: 'Load Valid Example',
+        btnLoadInvalid: 'Load Invalid Example',
+        btnReset: 'Reset Form',
+        kpiTotal: 'Total Permits',
+        kpiAll: 'All',
+        kpiApproved: 'Compliant / Approved',
+        kpiRejected: 'With Violations',
+        kpiHold: 'On Hold',
+        kpiDistribution: 'By Permit Type',
+        tabCreate: 'New Permit',
+        tabUpload: 'Upload & Auto-Audit',
+        tabRecords: 'Permit Records',
+        tabRules: 'Validation Rules',
+        tabAdmin: 'Admin & Permissions',
+        adminDeniedTitle: 'Access Restricted',
+        adminDeniedDesc: 'Current user does not have permission to manage users & permissions. Switch to an Admin account from the top bar.',
+        adminFormTitle: 'Add User & Grant Permissions',
+        adminFormTitleEdit: 'Edit User & Permissions',
+        adminFormSubtitle: 'Assign role and granular permission matrix',
+        lblUserFullName: 'Full Name *',
+        phUserFullName: 'e.g., Yahya Alramthi',
+        lblUserEmpId: 'Employee ID *',
+        lblUserContact: 'Email / Mobile',
+        lblUserDept: 'Department / Sector',
+        phUserDept: 'Asset Maintenance - National Grid',
+        lblUserRole: 'Role *',
+        lblUserStatus: 'Account Status *',
+        roleADMIN: 'Admin',
+        roleISSUER: 'Issuer',
+        roleSAFETY: 'Safety Inspector',
+        roleAPPROVER: 'Approver',
+        roleRECEIVER: 'Receiver',
+        roleVIEWER: 'Viewer Only',
+        statusACTIVE: 'Active',
+        statusSUSPENDED: 'Suspended',
+        lblPermMatrix: 'Granted Permissions Matrix:',
+        btnRoleDefaults: 'Apply Role Defaults',
+        btnSaveUser: 'Save User & Permissions',
+        btnUpdateUser: 'Update User',
+        btnCancelEdit: 'Cancel Edit',
+        usersTableTitle: 'Registered Users & Permissions',
+        usersTableSubtitle: 'Manage active/suspended accounts and roles',
+        phSearchUsers: 'Search by name or employee ID...',
+        thUser: 'User',
+        thRole: 'Role',
+        thPermsCount: 'Permissions',
+        thUserStatus: 'Status',
+        auditLogTitle: 'Role & Permissions Audit Log',
+        btnEdit: 'Edit',
+        btnDelete: 'Delete',
+        btnToggleStatus: 'Toggle Status',
+        msgNoPerm: 'You do not have permission to perform this action with your current role.',
+        msgUserSaved: 'User and permissions saved successfully.',
+        msgUserDeleted: 'User deleted successfully.',
+        msgCannotDeleteLastAdmin: 'Cannot delete the last active Admin user.',
+        msgEmptyAuditLog: 'No permission changes recorded yet.',
+        sec1Title: '1. Header & Technical Scope',
+        sec2Title: '2. Isolation, Earthing & Safety Controls',
+        sec3Title: '3. Parties & Approvals',
+        sec4Title: '4. Core Declarations (No blank items allowed)',
+        sec5Title: '5. Closing / Cancellation / Hold / Resume',
+        sec6Title: '6. Final Readiness Verification',
+        lblPermitType: 'Permit Type *',
+        optSTW: 'STW — Sanction to Work',
+        optLOA: 'LOA — Limitation of Access',
+        optSFT: 'SFT — Sanction for Test (HV)',
+        optWAH: 'WAH — Work at Heights',
+        lblPermitNumber: 'Permit Number',
+        lblParentPermit: 'Parent Permit No. (STW / LOA / SFT) * — Mandatory for WAH',
+        phParentPermit: 'e.g., STW-2026-00451',
+        lblSubstation: 'Substation / Location *',
+        phSubstation: 'e.g., West Substation 380/110kV',
+        lblSwitchingProgram: 'Switching Program No.',
+        phSwitchingProgram: 'e.g., SP-2026-112 or N/A',
+        lblWorkOrder: 'Work Order No.',
+        phWorkOrder: 'e.g., WO-998421',
+        lblEquipment: 'Equipment *',
+        phEquipment: 'e.g., Power Transformer T1 - 110kV Breaker',
+        lblWorkDesc: 'Work / Test to be Done *',
+        phWorkDesc: 'Detailed description of work or test scope...',
+        lblIsolationState: 'Points of Isolation Status *',
+        lblCmeState: 'Points of CME (Earthing) Status *',
+        optSelectNoBlank: '-- Select (Required) --',
+        optChecked: 'CHECKED',
+        optNA: 'N/A (Not Applicable)',
+        phIsolation: 'Isolation points details or N/A',
+        phCme: 'CME earthing details or N/A',
+        lblSafetyControls: 'Safety Controls Applied (CN / DN / HT / WT / SL) *',
+        ctrlCN: 'CN (Caution)',
+        ctrlDN: 'DN (Danger)',
+        ctrlHT: 'HT (Hold Tag)',
+        ctrlWT: 'WT (Tape)',
+        ctrlSL: 'SL (Locks)',
+        sftLockAlert: 'Approved SFT Rule: Lock numbers are strictly prohibited in Sanction for Test permits. Field disabled automatically.',
+        lblLockNumbers: 'Lock Numbers (comma-separated)',
+        lblSuspendedDocs: 'Suspended Safety Document Nos. (SFT)',
+        lblIssuerName: 'Issuer Name *',
+        lblIssuerId: 'Issuer ID No.',
+        lblControlEng: 'Control Engineer (RCC)',
+        phControlEng: 'e.g., Khalid Alghamdi',
+        lblReceiverCat: 'Receiver Category *',
+        optNG: 'National Grid SA',
+        optContractor: 'Contractor',
+        optGeneration: 'Generation',
+        optDistribution: 'Distribution',
+        lblReceiverName: 'Receiver Name *',
+        lblReceiverId: 'Receiver ID No.',
+        phFullName: 'Full Name',
+        contractorApprovalsTitle: 'Mandatory Approvals for Contractor Receiver:',
+        lblConcernedDiv: 'Concerned Division Approval (Name/ID) *',
+        lblProjectDep: 'Project Department Approval (Name/ID) *',
+        wahChecklistTitle: 'Work at Heights Checklist (WAH — YES / N/A)',
+        lblClosureAction: 'Action / Status',
+        optActive: 'ACTIVE',
+        optClosed: 'CLOSED',
+        optHold: 'HOLD',
+        optCancelled: 'CANCELLED',
+        optResume: 'RESUME',
+        lblRfeStatus: 'Ready for Energization (RFE)',
+        optRfeNA: 'N/A (Not Applicable)',
+        optRfeYes: 'RFE (Ready)',
+        optRfeNo: 'NOT_RFE (Not Ready)',
+        lblWorkersWithdrawn: 'Workers Withdrawn',
+        lblToolsRemoved: 'Tools & Materials Removed',
+        lblVerifierRole: 'Verifier Role',
+        optNWO: 'Network Operator (NWO)',
+        optPermitIssuer: 'Permit Issuer',
+        lblVerifierName: 'Name',
+        lblVerifierId: 'ID No.',
+        btnSavePermit: 'Validate & Save Permit',
+        btnPreviewPrint: 'Preview / Print Current Permit',
+        valTitle: 'Live Validation Engine',
+        noteTitle: 'Quick Note:',
+        note1: '• Permits are stored locally in your browser (localStorage).',
+        note2: '• Invalid permits can still be saved for review and audit tracking.',
+        uploadTitle: 'Upload & Auto-Audit Permit Document',
+        uploadSubtitle: 'Supports PDF, JPG, PNG, JPEG, WEBP, DOC, DOCX, TXT, JSON, CSV',
+        dropzoneTitle: 'Drag & drop permit document here or click to browse',
+        dropzoneHint: 'Supported: PDF, PNG, JPG, JPEG, WEBP, DOC, DOCX, TXT, JSON, CSV',
+        btnRunAudit: 'Run Auto-Audit',
+        btnRemoveFile: 'Remove',
+        auditLoadingText: 'Analyzing document and validating fields against approved PTW rules...',
+        previewTitle: 'Uploaded Document Preview',
+        auditReportTitle: 'Automated Audit Report',
+        auditReportSubtitle: 'Compliance findings & extracted fields',
+        auditWaiting: 'Awaiting File',
+        auditPlaceholder: 'Upload a permit document (PDF, Image, JSON/TXT/CSV/DOCX) and click "Run Auto-Audit" to extract fields, validate compliance, and auto-fill the form.',
+        extractedFieldsTitle: 'Extracted Document Fields:',
+        btnApplyToForm: 'Auto-Fill & Open Form',
+        btnSaveAudited: 'Save to Records',
+        phSearch: 'Search by permit no., substation, or equipment...',
+        optAllTypes: 'All Types',
+        optAllStatus: 'All Compliance Statuses',
+        optValidOnly: 'Compliant / Approved',
+        optInvalidOnly: 'With Violations',
+        optHoldOnly: 'On Hold',
+        btnClearRecords: 'Clear Records',
+        thPermitNo: 'Permit No.',
+        thType: 'Type',
+        thSubstation: 'Substation / Equipment',
+        thReceiver: 'Receiver',
+        thCompliance: 'Compliance',
+        thOpStatus: 'Status',
+        thActions: 'Actions',
+        rulesTitle: 'Approved Unified PTW Validation Matrix',
+        rulesSubtitle: 'Rules automatically enforced before approval and saving',
+        rColRule: 'Rule',
+        rRefDoc: 'Reference Document',
+        rSP: 'Switching Program No.',
+        rSTW_SP: 'Mandatory (N/A rejected)',
+        rLOA_SP: 'Mandatory or N/A (without program)',
+        rSFT_SP: 'Mandatory',
+        rWAH_SP: 'Linked to parent permit',
+        rLocks: 'Lock Numbers',
+        rLockReq: 'Mandatory if SL = CHECKED',
+        rSFT_Lock: 'Prohibited (disabled/empty)',
+        rNA: 'N/A',
+        rRecCat: 'Receiver Category',
+        rRecAny: 'NG / Contractor / Other',
+        rSFT_Rec: 'National Grid SA staff only',
+        rContractor: 'Contractor Approvals',
+        rConReq: 'Mandatory for Contractors',
+        rParent: 'Parent Permit Link',
+        rNotReq: 'Not Required',
+        rSFT_Conflict: 'Blocks conflicting active permits',
+        rWAH_Parent: 'Mandatory (STW / LOA / SFT)',
+        rDecls: 'Declarations & Checklists',
+        rCheckNA: 'CHECKED or N/A only',
+        rWAH_Check: 'Declarations + WAH YES / N/A',
+        modalPrintTitle: 'Unified Permit Print Preview',
+        btnDoPrint: 'Print / Save PDF',
+        btnCloseModal: 'Close',
+        spHintSTW: '(Mandatory in STW; N/A not allowed)',
+        spHintLOA: '(Mandatory or N/A without switching program)',
+        valBadgeValid: 'Compliant ✓',
+        valBadgeInvalid: (n) => `${n} Issues`,
+        valSummaryValid: 'All fields comply with the approved template and are ready to save.',
+        valSummaryInvalid: 'Compliance violations detected:',
+        valNoErrors: 'No violations or missing fields.',
+        noRecords: 'No matching permits found',
+        previewBtn: 'Preview / Print',
+        selectOpt: '-- Select --',
+        yesOpt: 'YES',
+        naOpt: 'N/A',
+        errSubstation: 'Substation / Location is required.',
+        errEquipment: 'Equipment field is required.',
+        errWorkDesc: 'Work / Test description is required.',
+        errIssuer: 'Issuer name is required.',
+        errReceiver: 'Receiver name is required.',
+        errSTW_SP: 'STW Permit: Switching Program No. is mandatory and cannot be N/A.',
+        errSFT_Locks: 'SFT Permit: Lock numbers are strictly prohibited (must remain empty).',
+        errSFT_Rec: 'SFT Permit: Receiver must be National Grid SA staff only.',
+        errWAH_Parent: 'WAH Permit: Must be linked to a parent permit (STW / LOA / SFT).',
+        errWAH_Check: (n) => `WAH Permit: (${n}) checklist items are unanswered (select YES or N/A).`,
+        errContractor: 'Contractor Receiver: Concerned Division & Project Dept approvals are mandatory.',
+        errLocksReq: 'Safety Locks (SL = CHECKED) in STW/LOA require lock numbers.',
+        errIsoState: 'Points of Isolation status must be CHECKED or N/A.',
+        errCmeState: 'Points of CME status must be CHECKED or N/A.',
+        errSafetyCtrl: (k) => `Safety control (${k}) cannot be blank (select CHECKED or N/A).`,
+        errEmptyDecls: (n) => `(${n}) core declarations are blank — select CHECKED or N/A.`
+      }
+    };
+
+    const DOC_CODES = {
+      STW: 'TP-NG-8300-003-001 Rev01',
+      LOA: 'TP-NG-8300-003-004 Rev02',
+      SFT: 'TP-NG-8300-003-002 Rev01',
+      WAH: 'TP-NG-8300-003-007'
+    };
+
+    const CORE_DECLARATIONS = [
+      { key: 'confirm_isolation_and_cme_with_rcc', ar: 'التأكد من نقاط العزل ونقاط التأريض مع مركز التحكم (RCC)', en: 'Confirmed Points of Isolation & CME with RCC' },
+      { key: 'confirm_applying_notices_and_locks', ar: 'التأكد من وضع اللوحات التحذيرية وبطاقات التوقيف والشرائط والأقفال', en: 'Confirmed applying notices, hold tags, tapes & locks' },
+      { key: 'contact_rcc_start_and_end', ar: 'الاتصال بمركز التحكم من موقع العمل عند بداية العمل ونهايته', en: 'Will contact RCC from worksite at start and end of work' },
+      { key: 'accept_responsibility', ar: 'تحمل مسؤولية العمل على الأجهزة المشار إليها في التصريح', en: 'Accept responsibility to work on detailed apparatus' },
+      { key: 'no_other_apparatus', ar: 'عدم العمل على أي أجهزة أخرى غير مذكورة', en: 'No work will be carried out on any other apparatus' },
+      { key: 'no_work_in_absence', ar: 'عدم السماح للآخرين بالعمل أثناء الغياب', en: 'No work will be carried out in my absence' },
+      { key: 'use_supplementary_permits_if_needed', ar: 'الالتزام باستخدام تصريح العمل المناسب (مرتفعات/حفر/رفع/أماكن محصورة)', en: 'Committed to use required supplementary permits (WAH/Excavation/etc.)' }
+    ];
+
+    const WAH_CHECKLIST = [
+      { code: 'WAH-01', ar: 'تم تحديد جميع المخاطر المحتملة وتطبيق التحكم المطلوب وتوفر تقييم المخاطر', en: 'All potential hazards identified, controls applied & risk assessment available' },
+      { code: 'WAH-02', ar: 'شهادة الفحص الشامل متوفرة وقوائم الفحص اليومي مكتملة', en: 'Thorough examination certificate & daily checklists completed' },
+      { code: 'WAH-03', ar: 'مشغل الرافعة مدرب واللوحات التحذيرية والحواجز متوفرة وكافية', en: 'Bucket operator trained; adequate signage & barricades available' },
+      { code: 'WAH-04', ar: 'تركيب وفحص السقالات من قبل شخص مختص مع حواجز جانبية وألواح سفلية', en: 'Scaffolding erected & inspected with handrails & toe-boards' },
+      { code: 'WAH-05', ar: 'جميع العاملين لديهم معدات منع السقوط وحزام أمان مربوط بحبل إنقاذ', en: 'All workers equipped with fall arrest & rescue rope harness' }
+    ];
+
+    const STORAGE_KEY = 'ptw_unified_records_v1';
+    const USERS_STORAGE_KEY = 'ptw_users_v1';
+    const AUDIT_STORAGE_KEY = 'ptw_admin_audit_v1';
+    const ACTIVE_USER_KEY = 'ptw_active_user_id_v1';
+
+    const PERMISSION_DEFS = [
+      { key: 'create', ar: 'إنشاء تصريح', en: 'Create Permit' },
+      { key: 'review', ar: 'مراجعة وتدقيق', en: 'Review & Validate' },
+      { key: 'approve', ar: 'اعتماد وإصدار', en: 'Approve / Issue' },
+      { key: 'close', ar: 'إغلاق / إلغاء / تعليق', en: 'Close / Cancel / Hold' },
+      { key: 'upload', ar: 'رفع وتدقيق آلي', en: 'Upload & Auto-Audit' },
+      { key: 'export', ar: 'تصدير وطباعة', en: 'Export / Print' },
+      { key: 'manageUsers', ar: 'إدارة المستخدمين والصلاحيات', en: 'Manage Users & Permissions' }
+    ];
+
+    const ROLE_DEFAULTS = {
+      ADMIN: { create: true, review: true, approve: true, close: true, upload: true, export: true, manageUsers: true },
+      ISSUER: { create: true, review: true, approve: true, close: true, upload: true, export: true, manageUsers: false },
+      SAFETY: { create: false, review: true, approve: false, close: true, upload: true, export: true, manageUsers: false },
+      APPROVER: { create: false, review: true, approve: true, close: true, upload: false, export: true, manageUsers: false },
+      RECEIVER: { create: true, review: false, approve: false, close: true, upload: false, export: true, manageUsers: false },
+      VIEWER: { create: false, review: false, approve: false, close: false, upload: false, export: false, manageUsers: false }
+    };
+
+    const ROLE_BADGE_CLASSES = {
+      ADMIN: 'bg-purple-100 text-purple-800',
+      ISSUER: 'bg-sky-100 text-sky-800',
+      SAFETY: 'bg-emerald-100 text-emerald-800',
+      APPROVER: 'bg-indigo-100 text-indigo-800',
+      RECEIVER: 'bg-amber-100 text-amber-800',
+      VIEWER: 'bg-slate-200 text-slate-700'
+    };
+
+    let records = [];
+    let users = [];
+    let adminAuditLogs = [];
+    let activeUserId = null;
+    let currentUploadedFile = null;
+    let lastAuditedPayload = null;
+
+    function t(key, ...args) {
+      const val = I18N[currentLang][key];
+      return typeof val === 'function' ? val(...args) : (val || key);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle-label').textContent = lang === 'ar' ? 'English' : 'العربية';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key] && typeof I18N[lang][key] === 'string') {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang][key]) {
+          el.setAttribute('placeholder', I18N[lang][key]);
+        }
+      });
+
+      renderDynamicChecklists(true);
+      syncFormBehavior();
+      renderRecordsTable();
+      renderUserPermissionCheckboxes(true);
+      renderActiveUserSwitcher();
+      renderUsersTable();
+      renderAdminAuditLogs();
+      applyActiveUserPermissions();
+    }
+
+    function renderDynamicChecklists(preserveValues = false) {
+      const prevCore = {};
+      const prevWah = {};
+      if (preserveValues) {
+        CORE_DECLARATIONS.forEach(d => {
+          const el = document.getElementById(`decl_${d.key}`);
+          if (el) prevCore[d.key] = el.value;
+        });
+        WAH_CHECKLIST.forEach(w => {
+          const el = document.getElementById(`wah_${w.code}`);
+          if (el) prevWah[w.code] = el.value;
+        });
+      }
+
+      const declContainer = document.getElementById('core-declarations-list');
+      declContainer.innerHTML = CORE_DECLARATIONS.map(d => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <span class="text-xs font-semibold text-slate-800">${d[currentLang]}</span>
+          <select id="decl_${d.key}" class="decl-select shrink-0 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold bg-white">
+            <option value="">${t('selectOpt')}</option>
+            <option value="CHECKED">CHECKED</option>
+            <option value="N_A">N/A</option>
+          </select>
+        </div>
+      `).join('');
+
+      const wahContainer = document.getElementById('wah-checklist-items');
+      wahContainer.innerHTML = WAH_CHECKLIST.map(w => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2">
+          <span class="text-xs font-semibold text-emerald-950"><strong>${w.code}:</strong> ${w[currentLang]}</span>
+          <select id="wah_${w.code}" class="wah-select shrink-0 rounded-lg border border-emerald-300 px-2.5 py-1 text-xs font-bold bg-white">
+            <option value="">${t('selectOpt')}</option>
+            <option value="YES">${t('yesOpt')}</option>
+            <option value="N/A">${t('naOpt')}</option>
+          </select>
+        </div>
+      `).join('');
+
+      if (preserveValues) {
+        CORE_DECLARATIONS.forEach(d => {
+          if (prevCore[d.key] !== undefined) document.getElementById(`decl_${d.key}`).value = prevCore[d.key];
+        });
+        WAH_CHECKLIST.forEach(w => {
+          if (prevWah[w.code] !== undefined) document.getElementById(`wah_${w.code}`).value = prevWah[w.code];
+        });
+      }
+    }
+
+    function generatePermitNumber(type) {
+      const rand = Math.floor(10000 + Math.random() * 89999);
+      return `${type}-2026-${rand}`;
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 ${currentLang === 'ar' ? 'left-5' : 'right-5'} z-50 px-5 py-3 rounded-xl shadow-xl text-white text-sm font-bold flex items-center gap-2 transition-all ${isError ? 'bg-rose-600' : 'bg-emerald-600'}`;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function syncFormBehavior() {
+      const type = document.getElementById('permit_type').value;
+      const receiverCat = document.getElementById('receiver_category').value;
+
+      document.getElementById('doc-code-badge').textContent = DOC_CODES[type];
+      document.getElementById('parent-permit-wrapper').classList.toggle('hidden', type !== 'WAH');
+      document.getElementById('wah-checklist-wrapper').classList.toggle('hidden', type !== 'WAH');
+      document.getElementById('sft-lock-alert').classList.toggle('hidden', type !== 'SFT');
+      document.getElementById('sft-suspended-wrapper').classList.toggle('hidden', type !== 'SFT');
+
+      const lockInput = document.getElementById('lock_numbers');
+      const spHint = document.getElementById('sp-req-hint');
+
+      if (type === 'SFT') {
+        lockInput.value = '';
+        lockInput.disabled = true;
+      } else {
+        lockInput.disabled = false;
+      }
+
+      if (type === 'STW') spHint.textContent = t('spHintSTW');
+      else if (type === 'LOA') spHint.textContent = t('spHintLOA');
+      else spHint.textContent = '';
+
+      document.getElementById('contractor-approvals-wrapper').classList.toggle('hidden', receiverCat !== 'CONTRACTOR');
+      runLiveValidation();
+    }
+
+    function collectPayload() {
+      const locksRaw = document.getElementById('lock_numbers').value.trim();
+      const locks = locksRaw ? locksRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+      const coreDeclarations = {};
+      CORE_DECLARATIONS.forEach(d => {
+        coreDeclarations[d.key] = document.getElementById(`decl_${d.key}`).value;
+      });
+      const wahChecklist = WAH_CHECKLIST.map(w => ({
+        item_code: w.code,
+        response: document.getElementById(`wah_${w.code}`).value
+      }));
+
+      return {
+        meta: {
+          permit_type: document.getElementById('permit_type').value,
+          doc_code: DOC_CODES[document.getElementById('permit_type').value],
+          permit_number: document.getElementById('permit_number').value.trim() || generatePermitNumber(document.getElementById('permit_type').value),
+          parent_permit_number: document.getElementById('parent_permit_number').value.trim(),
+          saved_at: new Date().toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US')
+        },
+        scope: {
+          substation: document.getElementById('substation').value.trim(),
+          switching_program_no: document.getElementById('switching_program_no').value.trim(),
+          work_order_no: document.getElementById('work_order_no').value.trim(),
+          equipment: document.getElementById('equipment').value.trim(),
+          work_or_tests_to_do: document.getElementById('work_or_tests_to_do').value.trim()
+        },
+        isolation: {
+          isolation_state: document.getElementById('isolation_state').value,
+          points_of_isolation: document.getElementById('points_of_isolation').value.trim(),
+          cme_state: document.getElementById('cme_state').value,
+          points_of_cme: document.getElementById('points_of_cme').value.trim(),
+          safety_controls: {
+            CN: document.getElementById('ctrl_CN').value,
+            DN: document.getElementById('ctrl_DN').value,
+            HT: document.getElementById('ctrl_HT').value,
+            WT: document.getElementById('ctrl_WT').value,
+            SL: document.getElementById('ctrl_SL').value
+          },
+          lock_numbers: locks,
+          suspended_safety_docs: document.getElementById('suspended_safety_docs').value.trim()
+        },
+        parties: {
+          issuer_name: document.getElementById('issuer_name').value.trim(),
+          issuer_id_no: document.getElementById('issuer_id_no').value.trim(),
+          control_engineer_name: document.getElementById('control_engineer_name').value.trim(),
+          receiver_category: document.getElementById('receiver_category').value,
+          receiver_name: document.getElementById('receiver_name').value.trim(),
+          receiver_id_no: document.getElementById('receiver_id_no').value.trim(),
+          concerned_div_approver: document.getElementById('concerned_div_approver').value.trim(),
+          project_dep_approver: document.getElementById('project_dep_approver').value.trim()
+        },
+        declarations: { core: coreDeclarations, wah_checklist: wahChecklist },
+        closing: {
+          action: document.getElementById('closure_action').value,
+          rfe_status: document.getElementById('rfe_status').value,
+          workers_withdrawn: document.getElementById('workers_withdrawn').value,
+          tools_removed: document.getElementById('tools_removed').value
+        },
+        final: {
+          verifier_role: document.getElementById('final_verifier_role').value,
+          verifier_name: document.getElementById('final_verifier_name').value.trim(),
+          verifier_id: document.getElementById('final_verifier_id').value.trim()
+        }
+      };
+    }
+
+    function applyPayloadToForm(p) {
+      const type = ['STW', 'LOA', 'SFT', 'WAH'].includes(p?.meta?.permit_type) ? p.meta.permit_type : 'STW';
+      document.getElementById('permit_type').value = type;
+      document.getElementById('permit_number').value = p?.meta?.permit_number || generatePermitNumber(type);
+      document.getElementById('parent_permit_number').value = p?.meta?.parent_permit_number || '';
+      document.getElementById('substation').value = p?.scope?.substation || '';
+      document.getElementById('switching_program_no').value = p?.scope?.switching_program_no || '';
+      document.getElementById('work_order_no').value = p?.scope?.work_order_no || '';
+      document.getElementById('equipment').value = p?.scope?.equipment || '';
+      document.getElementById('work_or_tests_to_do').value = p?.scope?.work_or_tests_to_do || '';
+      document.getElementById('isolation_state').value = p?.isolation?.isolation_state || '';
+      document.getElementById('points_of_isolation').value = p?.isolation?.points_of_isolation || '';
+      document.getElementById('cme_state').value = p?.isolation?.cme_state || '';
+      document.getElementById('points_of_cme').value = p?.isolation?.points_of_cme || '';
+
+      ['CN', 'DN', 'HT', 'WT', 'SL'].forEach(k => {
+        document.getElementById(`ctrl_${k}`).value = p?.isolation?.safety_controls?.[k] || '';
+      });
+      document.getElementById('lock_numbers').value = Array.isArray(p?.isolation?.lock_numbers) ? p.isolation.lock_numbers.join(', ') : (p?.isolation?.lock_numbers || '');
+      document.getElementById('suspended_safety_docs').value = p?.isolation?.suspended_safety_docs || '';
+
+      document.getElementById('issuer_name').value = p?.parties?.issuer_name || '';
+      document.getElementById('issuer_id_no').value = p?.parties?.issuer_id_no || '';
+      document.getElementById('control_engineer_name').value = p?.parties?.control_engineer_name || '';
+      document.getElementById('receiver_category').value = ['NATIONAL_GRID', 'CONTRACTOR', 'GENERATION', 'DISTRIBUTION'].includes(p?.parties?.receiver_category) ? p.parties.receiver_category : 'NATIONAL_GRID';
+      document.getElementById('receiver_name').value = p?.parties?.receiver_name || '';
+      document.getElementById('receiver_id_no').value = p?.parties?.receiver_id_no || '';
+      document.getElementById('concerned_div_approver').value = p?.parties?.concerned_div_approver || '';
+      document.getElementById('project_dep_approver').value = p?.parties?.project_dep_approver || '';
+
+      CORE_DECLARATIONS.forEach(d => {
+        const val = p?.declarations?.core?.[d.key];
+        document.getElementById(`decl_${d.key}`).value = (val === 'CHECKED' || val === 'N_A') ? val : '';
+      });
+      WAH_CHECKLIST.forEach(w => {
+        const found = (p?.declarations?.wah_checklist || []).find(i => i.item_code === w.code);
+        document.getElementById(`wah_${w.code}`).value = (found?.response === 'YES' || found?.response === 'N/A') ? found.response : '';
+      });
+
+      syncFormBehavior();
+    }
+
+    function validatePTW(p) {
+      const errors = [];
+      const tType = p.meta.permit_type;
+
+      if (!p.scope.substation) errors.push(t('errSubstation'));
+      if (!p.scope.equipment) errors.push(t('errEquipment'));
+      if (!p.scope.work_or_tests_to_do) errors.push(t('errWorkDesc'));
+      if (!p.parties.issuer_name) errors.push(t('errIssuer'));
+      if (!p.parties.receiver_name) errors.push(t('errReceiver'));
+
+      if (tType === 'STW' && (!p.scope.switching_program_no || p.scope.switching_program_no.toUpperCase() === 'N/A')) {
+        errors.push(t('errSTW_SP'));
+      }
+      if (tType === 'SFT') {
+        if ((p.isolation.lock_numbers || []).length > 0) errors.push(t('errSFT_Locks'));
+        if (p.parties.receiver_category !== 'NATIONAL_GRID') errors.push(t('errSFT_Rec'));
+      }
+      if (tType === 'WAH') {
+        if (!p.meta.parent_permit_number || p.meta.parent_permit_number.toUpperCase() === 'N/A') {
+          errors.push(t('errWAH_Parent'));
+        }
+        const emptyWah = (p.declarations.wah_checklist || []).filter(i => i.response !== 'YES' && i.response !== 'N/A');
+        if (emptyWah.length > 0) errors.push(t('errWAH_Check', emptyWah.length));
+      }
+      if (p.parties.receiver_category === 'CONTRACTOR') {
+        if (!p.parties.concerned_div_approver || !p.parties.project_dep_approver) {
+          errors.push(t('errContractor'));
+        }
+      }
+      if ((tType === 'STW' || tType === 'LOA') && p.isolation.safety_controls.SL === 'CHECKED') {
+        if ((p.isolation.lock_numbers || []).length === 0) errors.push(t('errLocksReq'));
+      }
+      if (!p.isolation.isolation_state) errors.push(t('errIsoState'));
+      if (!p.isolation.cme_state) errors.push(t('errCmeState'));
+
+      Object.entries(p.isolation.safety_controls).forEach(([k, v]) => {
+        if (v !== 'CHECKED' && v !== 'N_A') errors.push(t('errSafetyCtrl', k));
+      });
+
+      const emptyDecls = Object.values(p.declarations.core || {}).filter(v => v !== 'CHECKED' && v !== 'N_A').length;
+      if (emptyDecls > 0) errors.push(t('errEmptyDecls', emptyDecls));
+
+      return { valid: errors.length === 0, errors };
+    }
+
+    function runLiveValidation() {
+      const payload = collectPayload();
+      const res = validatePTW(payload);
+
+      const header = document.getElementById('validation-header');
+      const card = document.getElementById('validation-card');
+      const badge = document.getElementById('validation-badge');
+      const summary = document.getElementById('validation-summary');
+      const list = document.getElementById('validation-errors');
+
+      if (res.valid) {
+        card.className = 'bg-white rounded-2xl shadow-sm border-2 border-emerald-400 overflow-hidden';
+        header.className = 'px-5 py-4 bg-emerald-700 text-white flex items-center justify-between';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-white text-emerald-800';
+        badge.textContent = t('valBadgeValid');
+        summary.className = 'text-xs font-bold text-emerald-700';
+        summary.textContent = t('valSummaryValid');
+        list.innerHTML = `<li class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">${t('valNoErrors')}</li>`;
+      } else {
+        card.className = 'bg-white rounded-2xl shadow-sm border-2 border-rose-300 overflow-hidden';
+        header.className = 'px-5 py-4 bg-rose-700 text-white flex items-center justify-between';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-white text-rose-800';
+        badge.textContent = t('valBadgeInvalid', res.errors.length);
+        summary.className = 'text-xs font-bold text-rose-700';
+        summary.textContent = t('valSummaryInvalid');
+        list.innerHTML = res.errors.map(e => `
+          <li class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-semibold leading-relaxed">• ${e}</li>
+        `).join('');
+      }
+      return { payload, res };
+    }
+
+    // =========================================================================
+    // 3. إدارة المستخدمين والصلاحيات (Admin & Permissions)
+    // =========================================================================
+    function getActiveUser() {
+      return users.find(u => u.id === activeUserId) || users[0] || null;
+    }
+
+    function hasPermission(permKey) {
+      const u = getActiveUser();
+      if (!u || u.status !== 'ACTIVE') return false;
+      return Boolean(u.permissions?.[permKey]);
+    }
+
+    function addAdminAuditLog(actionAr, actionEn) {
+      const actor = getActiveUser();
+      adminAuditLogs.unshift({
+        id: 'log-' + Date.now(),
+        actor: actor ? `${actor.name} (${actor.empId})` : 'System',
+        actionAr,
+        actionEn,
+        timestamp: new Date().toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US')
+      });
+      if (adminAuditLogs.length > 50) adminAuditLogs = adminAuditLogs.slice(0, 50);
+      localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(adminAuditLogs));
+      renderAdminAuditLogs();
+    }
+
+    function loadUsersAndAudit() {
+      try {
+        const rawUsers = localStorage.getItem(USERS_STORAGE_KEY);
+        if (rawUsers) {
+          users = JSON.parse(rawUsers);
+        } else {
+          users = [
+            {
+              id: 'u-admin-1',
+              name: 'يحيى الرمثى',
+              empId: '100001',
+              contact: 'y.alramthi@se.com.sa',
+              dept: 'إدارة صيانة الأصول - نقل الكهرباء',
+              role: 'ADMIN',
+              status: 'ACTIVE',
+              permissions: { ...ROLE_DEFAULTS.ADMIN }
+            },
+            {
+              id: 'u-safety-2',
+              name: 'خالد الغامدي',
+              empId: '104521',
+              contact: 'k.alghamdi@se.com.sa',
+              dept: 'السلامة والصحة المهنية',
+              role: 'SAFETY',
+              status: 'ACTIVE',
+              permissions: { ...ROLE_DEFAULTS.SAFETY }
+            },
+            {
+              id: 'u-viewer-3',
+              name: 'سعد الحربي',
+              empId: '208734',
+              contact: 's.alharbi@se.com.sa',
+              dept: 'المراقبة والمتابعة',
+              role: 'VIEWER',
+              status: 'ACTIVE',
+              permissions: { ...ROLE_DEFAULTS.VIEWER }
+            }
+          ];
+          saveUsers();
+        }
+      } catch { users = []; }
+
+      try {
+        const rawAudit = localStorage.getItem(AUDIT_STORAGE_KEY);
+        adminAuditLogs = rawAudit ? JSON.parse(rawAudit) : [];
+      } catch { adminAuditLogs = []; }
+
+      activeUserId = localStorage.getItem(ACTIVE_USER_KEY) || (users[0]?.id ?? null);
+      if (!users.some(u => u.id === activeUserId)) activeUserId = users[0]?.id ?? null;
+
+      renderActiveUserSwitcher();
+      renderUserPermissionCheckboxes();
+      renderUsersTable();
+      renderAdminAuditLogs();
+      applyActiveUserPermissions();
+    }
+
+    function saveUsers() {
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    }
+
+    function renderActiveUserSwitcher() {
+      const sel = document.getElementById('active-user-switcher');
+      if (!sel) return;
+      sel.innerHTML = users.map(u => {
+        const roleLabel = t(`role${u.role}`);
+        const statusMark = u.status === 'ACTIVE' ? '' : ' [موقوف]';
+        return `<option value="${u.id}" ${u.id === activeUserId ? 'selected' : ''}>${u.name} — ${roleLabel}${statusMark}</option>`;
+      }).join('');
+    }
+
+    function renderUserPermissionCheckboxes(preserve = false) {
+      const prev = {};
+      if (preserve) {
+        PERMISSION_DEFS.forEach(p => {
+          const el = document.getElementById(`perm_${p.key}`);
+          if (el) prev[p.key] = el.checked;
+        });
+      }
+      const container = document.getElementById('user-permissions-checkboxes');
+      if (!container) return;
+      container.innerHTML = PERMISSION_DEFS.map(p => `
+        <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer hover:bg-sky-50 transition">
+          <input id="perm_${p.key}" type="checkbox" class="w-4 h-4 accent-sky-600 rounded" ${preserve ? (prev[p.key] ? 'checked' : '') : (ROLE_DEFAULTS.ADMIN[p.key] ? 'checked' : '')} />
+          <span class="text-xs font-bold text-slate-700">${p[currentLang]}</span>
+        </label>
+      `).join('');
+    }
+
+    function applyRoleDefaultsToForm(role) {
+      const defs = ROLE_DEFAULTS[role] || ROLE_DEFAULTS.VIEWER;
+      PERMISSION_DEFS.forEach(p => {
+        const el = document.getElementById(`perm_${p.key}`);
+        if (el) el.checked = Boolean(defs[p.key]);
+      });
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById('users-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('usr-search')?.value || '').trim().toLowerCase();
+      const filtered = users.filter(u =>
+        !q || u.name.toLowerCase().includes(q) || (u.empId || '').toLowerCase().includes(q) || (u.dept || '').toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map(u => {
+        const permCount = PERMISSION_DEFS.filter(p => u.permissions?.[p.key]).length;
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3">
+              <div class="font-extrabold text-slate-900">${u.name}</div>
+              <div class="text-[11px] text-slate-500 font-mono">${u.empId} ${u.dept ? '• ' + u.dept : ''}</div>
+            </td>
+            <td class="px-3 py-3">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${ROLE_BADGE_CLASSES[u.role] || 'bg-slate-100 text-slate-700'}">${t(`role${u.role}`)}</span>
+            </td>
+            <td class="px-3 py-3 font-bold text-slate-700">${permCount} / ${PERMISSION_DEFS.length}</td>
+            <td class="px-3 py-3">
+              <button type="button" onclick="toggleUserStatus('${u.id}')" class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${t(`status${u.status}`)}
+              </button>
+            </td>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="editUser('${u.id}')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold transition">${t('btnEdit')}</button>
+                <button type="button" onclick="deleteUser('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold transition">${t('btnDelete')}</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAdminAuditLogs() {
+      const list = document.getElementById('admin-audit-log-list');
+      const count = document.getElementById('audit-log-count');
+      if (!list || !count) return;
+      count.textContent = adminAuditLogs.length;
+      if (adminAuditLogs.length === 0) {
+        list.innerHTML = `<p class="text-slate-400 font-bold text-center py-3">${t('msgEmptyAuditLog')}</p>`;
+        return;
+      }
+      list.innerHTML = adminAuditLogs.map(log => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <span class="font-extrabold text-slate-900">${log.actor}:</span>
+            <span class="text-slate-700 font-semibold">${currentLang === 'ar' ? log.actionAr : log.actionEn}</span>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 shrink-0">${log.timestamp}</span>
+        </div>
+      `).join('');
+    }
+
+    function applyActiveUserPermissions() {
+      const canCreate = hasPermission('create');
+      const canUpload = hasPermission('upload');
+      const canExport = hasPermission('export');
+      const canManage = hasPermission('manageUsers');
+
+      // تبويب المسؤول
+      const adminTabBtn = document.getElementById('nav-tab-admin');
+      const adminContent = document.getElementById('admin-panel-content');
+      const adminDenied = document.getElementById('admin-access-denied');
+      if (adminTabBtn) adminTabBtn.classList.toggle('opacity-50', !canManage);
+      if (adminContent && adminDenied) {
+        adminContent.classList.toggle('hidden', !canManage);
+        adminDenied.classList.toggle('hidden', canManage);
+      }
+
+      // زر حفظ التصريح
+      const savePermitBtn = document.querySelector('#ptw-form button[type="submit"]');
+      if (savePermitBtn) {
+        savePermitBtn.disabled = !canCreate;
+        savePermitBtn.classList.toggle('opacity-50', !canCreate);
+        savePermitBtn.classList.toggle('cursor-not-allowed', !canCreate);
+      }
+
+      // أزرار الرفع والتدقيق الآلي
+      const runAuditBtn = document.getElementById('btn-run-audit');
+      if (runAuditBtn) {
+        runAuditBtn.disabled = !canUpload;
+        runAuditBtn.classList.toggle('opacity-50', !canUpload);
+        runAuditBtn.classList.toggle('cursor-not-allowed', !canUpload);
+      }
+
+      // أزرار المعاينة والطباعة
+      const previewBtn = document.getElementById('btn-preview-current');
+      const doPrintBtn = document.getElementById('btn-do-print');
+      if (previewBtn) {
+        previewBtn.disabled = !canExport;
+        previewBtn.classList.toggle('opacity-50', !canExport);
+        previewBtn.classList.toggle('cursor-not-allowed', !canExport);
+      }
+      if (doPrintBtn) {
+        doPrintBtn.disabled = !canExport;
+        doPrintBtn.classList.toggle('opacity-50', !canExport);
+      }
+    }
+
+    window.editUser = (id) => {
+      const u = users.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById('edit_user_id').value = u.id;
+      document.getElementById('usr_name').value = u.name;
+      document.getElementById('usr_emp_id').value = u.empId;
+      document.getElementById('usr_contact').value = u.contact || '';
+      document.getElementById('usr_dept').value = u.dept || '';
+      document.getElementById('usr_role').value = u.role;
+      document.getElementById('usr_status').value = u.status;
+      PERMISSION_DEFS.forEach(p => {
+        const el = document.getElementById(`perm_${p.key}`);
+        if (el) el.checked = Boolean(u.permissions?.[p.key]);
+      });
+      document.getElementById('user-form-title').textContent = t('adminFormTitleEdit');
+      document.getElementById('btn-save-user').textContent = t('btnUpdateUser');
+      document.getElementById('btn-cancel-edit-user').classList.remove('hidden');
+    };
+
+    window.toggleUserStatus = (id) => {
+      if (!hasPermission('manageUsers')) return showToast(t('msgNoPerm'), true);
+      const u = users.find(x => x.id === id);
+      if (!u) return;
+      u.status = u.status === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
+      saveUsers();
+      addAdminAuditLog(
+        `تغيير حالة المستخدم ${u.name} (${u.empId}) إلى ${u.status === 'ACTIVE' ? 'نشط' : 'موقوف'}`,
+        `Changed status of ${u.name} (${u.empId}) to ${u.status}`
+      );
+      renderUsersTable();
+      renderActiveUserSwitcher();
+      applyActiveUserPermissions();
+    };
+
+    window.deleteUser = (id) => {
+      if (!hasPermission('manageUsers')) return showToast(t('msgNoPerm'), true);
+      const target = users.find(x => x.id === id);
+      if (!target) return;
+      const activeAdmins = users.filter(x => x.role === 'ADMIN' && x.status === 'ACTIVE');
+      if (target.role === 'ADMIN' && target.status === 'ACTIVE' && activeAdmins.length <= 1) {
+        return showToast(t('msgCannotDeleteLastAdmin'), true);
+      }
+      users = users.filter(x => x.id !== id);
+      if (activeUserId === id) {
+        activeUserId = users[0]?.id ?? null;
+        localStorage.setItem(ACTIVE_USER_KEY, activeUserId || '');
+      }
+      saveUsers();
+      addAdminAuditLog(
+        `حذف المستخدم ${target.name} (${target.empId})`,
+        `Deleted user ${target.name} (${target.empId})`
+      );
+      renderUsersTable();
+      renderActiveUserSwitcher();
+      applyActiveUserPermissions();
+      showToast(t('msgUserDeleted'));
+    };
+
+    function resetUserForm() {
+      document.getElementById('user-form').reset();
+      document.getElementById('edit_user_id').value = '';
+      document.getElementById('user-form-title').textContent = t('adminFormTitle');
+      document.getElementById('btn-save-user').textContent = t('btnSaveUser');
+      document.getElementById('btn-cancel-edit-user').classList.add('hidden');
+      applyRoleDefaultsToForm(document.getElementById('usr_role').value);
+    }
+
+    // =========================================================================
+    // 4. إدارة السجل ولوحة التحكم والطباعة
+    // =========================================================================
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          records = JSON.parse(raw);
+        } else {
+          records = [
+            {
+              meta: { permit_type: 'STW', doc_code: DOC_CODES.STW, permit_number: 'STW-2026-00451', parent_permit_number: '', saved_at: '2026/12/23 21:00' },
+              scope: { substation: 'محطة التحويل الغربية 380/110kV', switching_program_no: 'SP-2026-112', work_order_no: 'WO-998421', equipment: 'محول الطاقة T1 - قاطع 110kV', work_or_tests_to_do: 'صيانة وقائية وفحص نقاط التوصيل' },
+              isolation: { isolation_state: 'CHECKED', points_of_isolation: 'CB-101 Open', cme_state: 'CHECKED', points_of_cme: 'CME-1', safety_controls: { CN: 'CHECKED', DN: 'CHECKED', HT: 'N_A', WT: 'CHECKED', SL: 'CHECKED' }, lock_numbers: ['L-401', 'L-402'], suspended_safety_docs: '' },
+              parties: { issuer_name: 'أحمد العتيبي', issuer_id_no: '104521', control_engineer_name: 'خالد الغامدي', receiver_category: 'NATIONAL_GRID', receiver_name: 'سعد الحربي', receiver_id_no: '208734', concerned_div_approver: '', project_dep_approver: '' },
+              declarations: { core: Object.fromEntries(CORE_DECLARATIONS.map(d => [d.key, 'CHECKED'])), wah_checklist: [] },
+              closing: { action: 'ACTIVE', rfe_status: 'N_A', workers_withdrawn: 'N_A', tools_removed: 'N_A' },
+              final: { verifier_role: 'NWO', verifier_name: 'أحمد العتيبي', verifier_id: '104521' },
+              validation: { valid: true, errors: [] }
+            }
+          ];
+          saveRecords();
+        }
+      } catch { records = []; }
+      updateDashboard();
+      renderRecordsTable();
+    }
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function updateDashboard() {
+      document.getElementById('stat-total').textContent = records.length;
+      document.getElementById('stat-approved').textContent = records.filter(r => r.validation.valid).length;
+      document.getElementById('stat-rejected').textContent = records.filter(r => !r.validation.valid).length;
+      document.getElementById('stat-hold').textContent = records.filter(r => r.closing.action === 'HOLD').length;
+      document.getElementById('stat-stw').textContent = records.filter(r => r.meta.permit_type === 'STW').length;
+      document.getElementById('stat-loa').textContent = records.filter(r => r.meta.permit_type === 'LOA').length;
+      document.getElementById('stat-sft').textContent = records.filter(r => r.meta.permit_type === 'SFT').length;
+      document.getElementById('stat-wah').textContent = records.filter(r => r.meta.permit_type === 'WAH').length;
+    }
+
+    function renderRecordsTable() {
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const ft = document.getElementById('filter-type').value;
+      const fs = document.getElementById('filter-status').value;
+
+      const filtered = records.filter(r => {
+        const matchQ = !q || r.meta.permit_number.toLowerCase().includes(q) || (r.scope.substation || '').toLowerCase().includes(q) || (r.scope.equipment || '').toLowerCase().includes(q);
+        const matchT = ft === 'ALL' || r.meta.permit_type === ft;
+        const matchS = fs === 'ALL' || (fs === 'VALID' && r.validation.valid) || (fs === 'INVALID' && !r.validation.valid) || (fs === 'HOLD' && r.closing.action === 'HOLD');
+        return matchQ && matchT && matchS;
+      });
+
+      const tbody = document.getElementById('records-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400 font-bold">${t('noRecords')}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-4 py-3 font-mono font-bold text-slate-900">${r.meta.permit_number}</td>
+          <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-800">${r.meta.permit_type}</span></td>
+          <td class="px-4 py-3">
+            <div class="font-bold text-slate-800 text-xs">${r.scope.substation || '-'}</div>
+            <div class="text-[11px] text-slate-500">${r.scope.equipment || '-'}</div>
+          </td>
+          <td class="px-4 py-3 text-xs font-semibold">${r.parties.receiver_name || '-'}</td>
+          <td class="px-4 py-3">
+            ${r.validation.valid
+              ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${t('valBadgeValid')}</span>`
+              : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">${t('valBadgeInvalid', r.validation.errors.length)}</span>`
+            }
+          </td>
+          <td class="px-4 py-3 text-xs font-bold">${r.closing.action}</td>
+          <td class="px-4 py-3">
+            <button type="button" onclick="openPrintModalByIndex(${idx})" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">${t('previewBtn')}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.openPrintModalByIndex = (idx) => {
+      if (records[idx]) showPrintModal(records[idx]);
+    };
+
+    function showPrintModal(r) {
+      const content = document.getElementById('print-modal-content');
+      content.innerHTML = `
+        <div class="border-b-2 border-slate-900 pb-4 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold text-sky-700 mb-0.5">${t('officialOrg')}</p>
+            <h2 class="text-xl font-extrabold text-slate-900">${t('printOfficialHeader')} (${r.meta.permit_type})</h2>
+            <p class="text-xs text-slate-600 font-mono mt-1">${r.meta.doc_code} | ${r.meta.permit_number}</p>
+          </div>
+          <div class="text-center space-y-1">
+            <div class="px-3 py-1 rounded-lg text-xs font-extrabold ${r.validation?.valid !== false ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}">
+              ${r.validation?.valid !== false ? t('valBadgeValid') : t('valBadgeInvalid', r.validation?.errors?.length || 1)}
+            </div>
+            <div class="text-[10px] font-mono text-slate-500">REF: PTW-STD-2026</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div><strong>${t('lblSubstation')}:</strong> ${r.scope.substation || '-'}</div>
+          <div><strong>${t('lblSwitchingProgram')}:</strong> ${r.scope.switching_program_no || '-'}</div>
+          <div><strong>${t('lblWorkOrder')}:</strong> ${r.scope.work_order_no || '-'}</div>
+          <div><strong>${t('rParent')}:</strong> ${r.meta.parent_permit_number || 'N/A'}</div>
+          <div class="col-span-2"><strong>${t('lblEquipment')}:</strong> ${r.scope.equipment || '-'}</div>
+          <div class="col-span-2"><strong>${t('lblWorkDesc')}:</strong> ${r.scope.work_or_tests_to_do || '-'}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs border border-slate-200 p-4 rounded-xl">
+          <div><strong>${t('lblIsolationState')}:</strong> [${r.isolation.isolation_state || '-'}] ${r.isolation.points_of_isolation || ''}</div>
+          <div><strong>${t('lblCmeState')}:</strong> [${r.isolation.cme_state || '-'}] ${r.isolation.points_of_cme || ''}</div>
+          <div class="col-span-2"><strong>Controls:</strong> CN:${r.isolation.safety_controls.CN || '-'} | DN:${r.isolation.safety_controls.DN || '-'} | HT:${r.isolation.safety_controls.HT || '-'} | WT:${r.isolation.safety_controls.WT || '-'} | SL:${r.isolation.safety_controls.SL || '-'}</div>
+          <div class="col-span-2"><strong>${t('lblLockNumbers')}:</strong> ${(r.isolation.lock_numbers || []).join(', ') || 'None'}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs border border-slate-200 p-4 rounded-xl">
+          <div><strong>${t('lblIssuerName')}:</strong> ${r.parties.issuer_name || '-'} (${r.parties.issuer_id_no || '-'})</div>
+          <div><strong>${t('lblControlEng')}:</strong> ${r.parties.control_engineer_name || '-'}</div>
+          <div><strong>${t('lblReceiverName')}:</strong> ${r.parties.receiver_name || '-'} (${r.parties.receiver_category})</div>
+          <div><strong>${t('lblClosureAction')}:</strong> ${r.closing.action} / ${r.closing.rfe_status}</div>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-dashed border-slate-300 text-xs text-center">
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <p class="font-bold text-slate-700 mb-6">${t('printSigIssuer')}</p>
+            <div class="border-t border-slate-400 pt-1 text-[11px] text-slate-500">${r.parties.issuer_name || '................'}</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <p class="font-bold text-slate-700 mb-6">${t('printSigReceiver')}</p>
+            <div class="border-t border-slate-400 pt-1 text-[11px] text-slate-500">${r.parties.receiver_name || '................'}</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <p class="font-bold text-slate-700 mb-6">${t('printSigRCC')}</p>
+            <div class="border-t border-slate-400 pt-1 text-[11px] text-slate-500">${r.parties.control_engineer_name || '................'}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('print-modal').classList.remove('hidden');
+    }
+
+    function fillValidExample() {
+      applyPayloadToForm({
+        meta: { permit_type: 'STW', permit_number: generatePermitNumber('STW'), parent_permit_number: '' },
+        scope: { substation: 'محطة التحويل الغربية 380/110kV', switching_program_no: 'SP-2026-408', work_order_no: 'WO-774120', equipment: 'محول القدرة T2 - قاطع 110kV', work_or_tests_to_do: 'صيانة دورية وفحص عزل القاطع' },
+        isolation: { isolation_state: 'CHECKED', points_of_isolation: 'CB-201 Open', cme_state: 'CHECKED', points_of_cme: 'CME-21', safety_controls: { CN: 'CHECKED', DN: 'CHECKED', HT: 'N_A', WT: 'CHECKED', SL: 'CHECKED' }, lock_numbers: ['L-511', 'L-512'], suspended_safety_docs: '' },
+        parties: { issuer_name: 'أحمد العتيبي', issuer_id_no: '104521', control_engineer_name: 'خالد الغامدي', receiver_category: 'NATIONAL_GRID', receiver_name: 'سعد الحربي', receiver_id_no: '208734', concerned_div_approver: '', project_dep_approver: '' },
+        declarations: { core: Object.fromEntries(CORE_DECLARATIONS.map(d => [d.key, 'CHECKED'])), wah_checklist: [] }
+      });
+      showToast(t('valSummaryValid'));
+    }
+
+    function fillInvalidExample() {
+      applyPayloadToForm({
+        meta: { permit_type: 'SFT', permit_number: generatePermitNumber('SFT'), parent_permit_number: '' },
+        scope: { substation: 'محطة شمال المدينة 110kV', switching_program_no: 'SP-2026-990', work_order_no: '', equipment: 'مغذي كابل 110kV رقم 4', work_or_tests_to_do: 'اختبار عزل الكابل' },
+        isolation: { isolation_state: 'CHECKED', points_of_isolation: '', cme_state: 'N_A', points_of_cme: '', safety_controls: { CN: 'CHECKED', DN: 'CHECKED', HT: '', WT: 'CHECKED', SL: 'N_A' }, lock_numbers: [], suspended_safety_docs: '' },
+        parties: { issuer_name: 'سالم الجهني', issuer_id_no: '', control_engineer_name: '', receiver_category: 'CONTRACTOR', receiver_name: 'مندوب مقاول', receiver_id_no: '', concerned_div_approver: '', project_dep_approver: '' },
+        declarations: { core: Object.fromEntries(CORE_DECLARATIONS.map((d, i) => [d.key, i % 2 === 0 ? 'CHECKED' : ''])), wah_checklist: [] }
+      });
+      showToast(t('valSummaryInvalid'), true);
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = b.dataset.tab === target
+          ? 'tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-bold transition bg-slate-900 text-white'
+          : 'tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100';
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${target}`).classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5. رفع الملفات ومعاينتها والتدقيق الآلي (Upload & Auto-Audit)
+    // =========================================================================
+    function handleFileSelected(file) {
+      if (!file) return;
+      currentUploadedFile = file;
+      lastAuditedPayload = null;
+
+      const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
+      document.getElementById('file-ext-badge').textContent = ext.slice(0, 4);
+      document.getElementById('file-name-display').textContent = file.name;
+      document.getElementById('file-meta-display').textContent = `${(file.size / 1024).toFixed(1)} KB • ${file.type || ext}`;
+      document.getElementById('uploaded-file-info').classList.remove('hidden');
+
+      const previewContainer = document.getElementById('file-preview-container');
+      const previewBox = document.getElementById('file-preview-box');
+      previewContainer.classList.remove('hidden');
+
+      if (file.type.startsWith('image/')) {
+        const url = URL.createObjectURL(file);
+        previewBox.innerHTML = `<img src="${url}" alt="Permit Preview" class="max-h-96 rounded-lg object-contain" />`;
+      } else if (file.type === 'application/pdf') {
+        const url = URL.createObjectURL(file);
+        previewBox.innerHTML = `<iframe src="${url}" class="w-full h-96 rounded-lg bg-white"></iframe>`;
+      } else if (['TXT', 'JSON', 'CSV'].includes(ext)) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          previewBox.innerHTML = `<pre class="w-full text-xs font-mono bg-white p-3 rounded-lg overflow-auto max-h-80 text-start whitespace-pre-wrap">${String(e.target.result || '').replace(/</g, '&lt;')}</pre>`;
+        };
+        reader.readAsText(file);
+      } else {
+        previewBox.innerHTML = `<div class="py-10 text-center text-xs font-bold text-slate-600">${file.name} (${ext})</div>`;
+      }
+    }
+
+    async function runDocumentAudit() {
+      if (!hasPermission('upload')) {
+        return showToast(t('msgNoPerm'), true);
+      }
+      if (!currentUploadedFile) {
+        return showToast(t('auditPlaceholder'), true);
+      }
+
+      const loadingEl = document.getElementById('audit-loading');
+      const reportHeader = document.getElementById('audit-report-header');
+      const statusBadge = document.getElementById('audit-status-badge');
+      const reportBody = document.getElementById('audit-report-body');
+      const extractedWrap = document.getElementById('audit-extracted-fields');
+      const extractedList = document.getElementById('audit-extracted-list');
+      const errorsList = document.getElementById('audit-errors-list');
+      const actionsEl = document.getElementById('audit-actions');
+
+      loadingEl.classList.remove('hidden');
+      extractedWrap.classList.add('hidden');
+      actionsEl.classList.add('hidden');
+      errorsList.innerHTML = '';
+
+      try {
+        const ext = (currentUploadedFile.name.split('.').pop() || '').toLowerCase();
+        let extracted = null;
+
+        if (ext === 'json') {
+          const text = await currentUploadedFile.text();
+          extracted = JSON.parse(text);
+        } else {
+          // محاكاة استخراج البيانات لملفات PDF / الصور / النصوص عند عدم وجود API خارجي
+          await new Promise(resolve => setTimeout(resolve, 500));
+          const upperName = currentUploadedFile.name.toUpperCase();
+          const detectedType = ['LOA', 'SFT', 'WAH'].find(k => upperName.includes(k)) || 'STW';
+          extracted = {
+            meta: {
+              permit_type: detectedType,
+              doc_code: DOC_CODES[detectedType],
+              permit_number: generatePermitNumber(detectedType),
+              parent_permit_number: detectedType === 'WAH' ? 'STW-2026-00451' : '',
+              saved_at: new Date().toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US')
+            },
+            scope: {
+              substation: 'محطة التحويل الغربية 380/110kV',
+              switching_program_no: detectedType === 'STW' ? 'SP-2026-501' : 'N/A',
+              work_order_no: 'WO-881204',
+              equipment: 'محول القدرة T1 - قاطع 110kV',
+              work_or_tests_to_do: currentUploadedFile.name
+            },
+            isolation: {
+              isolation_state: 'CHECKED',
+              points_of_isolation: 'CB-101 Open',
+              cme_state: 'CHECKED',
+              points_of_cme: 'CME-1',
+              safety_controls: { CN: 'CHECKED', DN: 'CHECKED', HT: 'N_A', WT: 'CHECKED', SL: detectedType === 'SFT' ? 'N_A' : 'CHECKED' },
+              lock_numbers: detectedType === 'SFT' ? [] : ['L-401'],
+              suspended_safety_docs: ''
+            },
+            parties: {
+              issuer_name: 'أحمد العتيبي',
+              issuer_id_no: '104521',
+              control_engineer_name: 'خالد الغامدي',
+              receiver_category: 'NATIONAL_GRID',
+              receiver_name: 'سعد الحربي',
+              receiver_id_no: '208734',
+              concerned_div_approver: '',
+              project_dep_approver: ''
+            },
+            declarations: {
+              core: Object.fromEntries(CORE_DECLARATIONS.map(d => [d.key, 'CHECKED'])),
+              wah_checklist: detectedType === 'WAH' ? WAH_CHECKLIST.map(w => ({ item_code: w.code, response: 'YES' })) : []
+            },
+            closing: { action: 'ACTIVE', rfe_status: 'N_A', workers_withdrawn: 'N_A', tools_removed: 'N_A' },
+            final: { verifier_role: 'NWO', verifier_name: 'أحمد العتيبي', verifier_id: '104521' }
+          };
+        }
+
+        const validation = validatePTW(extracted);
+        extracted.validation = validation;
+        lastAuditedPayload = extracted;
+
+        if (validation.valid) {
+          reportHeader.className = 'px-5 py-4 bg-emerald-700 text-white flex items-center justify-between';
+          statusBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-white text-emerald-800';
+          statusBadge.textContent = t('valBadgeValid');
+          reportBody.className = 'text-xs font-bold text-emerald-700';
+          reportBody.textContent = t('valSummaryValid');
+          errorsList.innerHTML = `<li class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">${t('valNoErrors')}</li>`;
+        } else {
+          reportHeader.className = 'px-5 py-4 bg-rose-700 text-white flex items-center justify-between';
+          statusBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-white text-rose-800';
+          statusBadge.textContent = t('valBadgeInvalid', validation.errors.length);
+          reportBody.className = 'text-xs font-bold text-rose-700';
+          reportBody.textContent = t('valSummaryInvalid');
+          errorsList.innerHTML = validation.errors.map(e => `<li class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-semibold">• ${e}</li>`).join('');
+        }
+
+        extractedList.innerHTML = `
+          <div><strong>${t('lblPermitType')}:</strong> ${extracted.meta?.permit_type || '-'}</div>
+          <div><strong>${t('lblPermitNumber')}:</strong> ${extracted.meta?.permit_number || '-'}</div>
+          <div><strong>${t('lblSubstation')}:</strong> ${extracted.scope?.substation || '-'}</div>
+          <div><strong>${t('lblEquipment')}:</strong> ${extracted.scope?.equipment || '-'}</div>
+          <div><strong>${t('lblReceiverName')}:</strong> ${extracted.parties?.receiver_name || '-'} (${extracted.parties?.receiver_category || '-'})</div>
+        `;
+        extractedWrap.classList.remove('hidden');
+        actionsEl.classList.remove('hidden');
+      } catch (err) {
+        showToast(err.message || 'Audit failed', true);
+      } finally {
+        loadingEl.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDynamicChecklists();
+      document.getElementById('permit_number').value = generatePermitNumber('STW');
+      loadUsersAndAudit();
+      loadRecords();
+      syncFormBehavior();
+
+      // محاكاة تبديل المستخدم الحالي
+      document.getElementById('active-user-switcher').addEventListener('change', (e) => {
+        activeUserId = e.target.value;
+        localStorage.setItem(ACTIVE_USER_KEY, activeUserId);
+        applyActiveUserPermissions();
+      });
+
+      // نموذج إدارة المستخدمين والصلاحيات
+      document.getElementById('usr_role').addEventListener('change', (e) => {
+        if (!document.getElementById('edit_user_id').value) {
+          applyRoleDefaultsToForm(e.target.value);
+        }
+      });
+      document.getElementById('btn-apply-role-defaults').addEventListener('click', () => {
+        applyRoleDefaultsToForm(document.getElementById('usr_role').value);
+      });
+      document.getElementById('btn-cancel-edit-user').addEventListener('click', resetUserForm);
+      document.getElementById('usr-search').addEventListener('input', renderUsersTable);
+
+      document.getElementById('user-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!hasPermission('manageUsers')) return showToast(t('msgNoPerm'), true);
+        const editId = document.getElementById('edit_user_id').value;
+        const permissions = {};
+        PERMISSION_DEFS.forEach(p => {
+          permissions[p.key] = Boolean(document.getElementById(`perm_${p.key}`)?.checked);
+        });
+        const userObj = {
+          id: editId || ('u-' + Date.now()),
+          name: document.getElementById('usr_name').value.trim(),
+          empId: document.getElementById('usr_emp_id').value.trim(),
+          contact: document.getElementById('usr_contact').value.trim(),
+          dept: document.getElementById('usr_dept').value.trim(),
+          role: document.getElementById('usr_role').value,
+          status: document.getElementById('usr_status').value,
+          permissions
+        };
+        if (!userObj.name || !userObj.empId) return;
+
+        if (editId) {
+          users = users.map(u => u.id === editId ? userObj : u);
+          addAdminAuditLog(
+            `تحديث صلاحيات المستخدم ${userObj.name} (${userObj.empId}) — الدور: ${userObj.role}`,
+            `Updated permissions for ${userObj.name} (${userObj.empId}) — Role: ${userObj.role}`
+          );
+        } else {
+          users.unshift(userObj);
+          addAdminAuditLog(
+            `إضافة مستخدم جديد ${userObj.name} (${userObj.empId}) — الدور: ${userObj.role}`,
+            `Added new user ${userObj.name} (${userObj.empId}) — Role: ${userObj.role}`
+          );
+        }
+        saveUsers();
+        renderUsersTable();
+        renderActiveUserSwitcher();
+        applyActiveUserPermissions();
+        resetUserForm();
+        showToast(t('msgUserSaved'));
+      });
+
+      // تبديل اللغة
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+
+      // التبويبات
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // النموذج
+      document.getElementById('ptw-form').addEventListener('input', runLiveValidation);
+      document.getElementById('ptw-form').addEventListener('change', (e) => {
+        if (e.target.id === 'permit_type') {
+          document.getElementById('permit_number').value = generatePermitNumber(e.target.value);
+        }
+        syncFormBehavior();
+      });
+      document.getElementById('ptw-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { payload, res } = runLiveValidation();
+        payload.validation = res;
+        records.unshift(payload);
+        saveRecords();
+        updateDashboard();
+        renderRecordsTable();
+        showToast(res.valid ? t('valSummaryValid') : t('valSummaryInvalid'), !res.valid);
+      });
+
+      // أزرار الشريط العلوي
+      document.getElementById('btn-load-valid').addEventListener('click', fillValidExample);
+      document.getElementById('btn-load-invalid').addEventListener('click', fillInvalidExample);
+      document.getElementById('btn-reset-form').addEventListener('click', () => {
+        document.getElementById('ptw-form').reset();
+        document.getElementById('permit_number').value = generatePermitNumber(document.getElementById('permit_type').value);
+        syncFormBehavior();
+      });
+
+      // السحب والإفلات ورفع الملفات
+      const dropzone = document.getElementById('file-dropzone');
+      const fileInput = document.getElementById('file-input');
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dropzone-active'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dropzone-active'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dropzone-active');
+        if (e.dataTransfer.files?.length) handleFileSelected(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById('btn-remove-file').addEventListener('click', () => {
+        currentUploadedFile = null;
+        lastAuditedPayload = null;
+        fileInput.value = '';
+        document.getElementById('uploaded-file-info').classList.add('hidden');
+        document.getElementById('file-preview-container').classList.add('hidden');
+        document.getElementById('audit-extracted-fields').classList.add('hidden');
+        document.getElementById('audit-actions').classList.add('hidden');
+        document.getElementById('audit-errors-list').innerHTML = '';
+        document.getElementById('audit-status-badge').textContent = t('auditWaiting');
+        document.getElementById('audit-report-header').className = 'px-5 py-4 bg-slate-800 text-white flex items-center justify-between';
+        document.getElementById('audit-report-body').className = 'text-xs text-slate-500 font-semibold leading-relaxed';
+        document.getElementById('audit-report-body').textContent = t('auditPlaceholder');
+      });
+
+      document.getElementById('btn-run-audit').addEventListener('click', runDocumentAudit);
+      document.getElementById('btn-apply-to-form').addEventListener('click', () => {
+        if (lastAuditedPayload) {
+          applyPayloadToForm(lastAuditedPayload);
+          switchTab('create');
+        }
+      });
+      document.getElementById('btn-save-audited').addEventListener('click', () => {
+        if (lastAuditedPayload) {
+          records.unshift(lastAuditedPayload);
+          saveRecords();
+          updateDashboard();
+          renderRecordsTable();
+          showToast(lastAuditedPayload.validation.valid ? t('valSummaryValid') : t('valSummaryInvalid'), !lastAuditedPayload.validation.valid);
+        }
+      });
+
+      // معاينة وطباعة
+      document.getElementById('btn-preview-current').addEventListener('click', () => {
+        const { payload, res } = runLiveValidation();
+        payload.validation = res;
+        showPrintModal(payload);
+      });
+      document.getElementById('btn-close-modal').addEventListener('click', () => document.getElementById('print-modal').classList.add('hidden'));
+      document.getElementById('btn-do-print').addEventListener('click', () => window.print());
+
+      // فلاتر السجل
+      document.getElementById('filter-search').addEventListener('input', renderRecordsTable);
+      document.getElementById('filter-type').addEventListener('change', renderRecordsTable);
+      document.getElementById('filter-status').addEventListener('change', renderRecordsTable);
+      document.getElementById('btn-clear-records').addEventListener('click', () => {
+        records = [];
+        saveRecords();
+        updateDashboard();
+        renderRecordsTable();
+      });
+    });
+  </script>
+</body>
+</html>
